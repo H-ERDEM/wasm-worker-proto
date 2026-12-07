@@ -1,0 +1,125 @@
+{
+  "status": "done",
+  "scheduler": "fifo",
+  "verifier": "fixed2",
+  "fault": "none",
+  "rep": 4,
+  "faultModel": "none",
+  "f": 0,
+  "s": 1,
+  "workers": 15,
+  "external": 0,
+  "faultyIdx": [],
+  "cpu": "high",
+  "impl": "wasm",
+  "workload": "experiments/workloads/tarayici-5x50",
+  "dags": [
+    "dag0-chain.json",
+    "dag1-fork_join.json",
+    "dag2-layered.json",
+    "dag3-layered.json",
+    "dag4-fork_join.json"
+  ],
+  "machine": {
+    "cpus": 2,
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "memGb": 8,
+    "node": "v22.23.5"
+  },
+  "startedAt": "2026-12-07T10:01:00.519Z",
+  "browser": "Chromium 158.0.8127.88",
+  "workerIds": [
+    {
+      "id": "w_6ef60936",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_cccfc359",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_d533d0c9",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_c0845607",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_e2b27d85",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_5c063c46",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_8b0c25bc",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_bf3a056e",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_cd6a6281",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_40119b23",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_4286a512",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_0353a77d",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_e5a52d04",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_f75324f0",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_91c11520",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    }
+  ],
+  "connectedMs": 3207,
+  "jobIds": [
+    "job_f600dcea",
+    "job_8d786168",
+    "job_50914d19",
+    "job_e66ab884",
+    "job_e6cfbb2d"
+  ],
+  "wallMs": 36195,
+  "jobStatus": [
+    "COMPLETED",
+    "COMPLETED",
+    "COMPLETED",
+    "COMPLETED",
+    "COMPLETED"
+  ],
+  "finishedAt": "2026-12-07T10:01:39.922Z"
+}

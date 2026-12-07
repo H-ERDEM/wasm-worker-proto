@@ -1,0 +1,20 @@
+{
+  "_comment": "Hafta 12 (dag_files yolları depo köküne göre): bulut headless tarayıcı matrisinin simülatör karşılığı (RQ3). Aynı iş yükü (5 DAG × 50), 15 worker, kopma yok. Hızlar experiments/data/browser/h12-tarayici/speeds.csv'den: modül başına medyan işlem/ms, worker'lar arası log-sapma (sha_chain), ilk yükleme medyanı.",
+  "workload": {
+    "dag_files": [
+      "experiments/workloads/tarayici-5x50/dag0-chain.json",
+      "experiments/workloads/tarayici-5x50/dag1-fork_join.json",
+      "experiments/workloads/tarayici-5x50/dag2-layered.json",
+      "experiments/workloads/tarayici-5x50/dag3-layered.json",
+      "experiments/workloads/tarayici-5x50/dag4-fork_join.json"
+    ]
+  },
+  "workers": {
+    "initial": 15,
+    "speed_sigma": 0.29,
+    "speed_noise_sigma": 0.1,
+    "base_rate": { "sha_chain": 435, "matmul": 243618, "image_blur": 50000, "debug_panic": 1 },
+    "network_ms": 20,
+    "load_ms": 370
+  }
+}
