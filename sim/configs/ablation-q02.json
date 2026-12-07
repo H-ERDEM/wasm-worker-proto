@@ -1,0 +1,4 @@
+{
+  "_comment": "RQ2 ablasyonu (Hafta 12): sınama oranı q = 0.2; geri kalan default.json ile aynı.",
+  "shared": { "spotCheckRate": 0.2 }
+}

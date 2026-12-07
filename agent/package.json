@@ -1,0 +1,23 @@
+{
+  "name": "@gonullu/agent",
+  "private": true,
+  "type": "module",
+  "description": "Hafta 11: doğal dil görevini DAG'e çeviren, bütçesini yöneten ve MCP üzerinden x402 ile otonom ödeyen yapay zekâ ajanı",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/cli.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@scure/base": "^2.4.0",
+    "@solana/kit": "^8.6.0",
+    "@x402/core": "^2.30.0",
+    "@x402/svm": "^2.30.0",
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

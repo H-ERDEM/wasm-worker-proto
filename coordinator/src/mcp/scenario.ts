@@ -24,6 +24,8 @@ export interface ScenarioOptions {
   pollMs?: number;
   /** İş bittikten sonra worker ödemelerinin sonuçlanmasını en fazla bu kadar bekle (ms). */
   payoutWaitMs?: number;
+  /** İş oluşturulunca (ödeme kesinleşmişse işlem imzasıyla) çağrılır; ajan defterini burada günceller. */
+  onSubmitted?: (jobId: string, transaction: string | null) => void;
 }
 
 type ToolResult = { isError?: boolean; structuredContent?: Record<string, unknown>; content: { type: string; text?: string }[]; _meta?: Record<string, unknown> };
@@ -61,6 +63,7 @@ export async function runScenario(client: Client, o: ScenarioOptions) {
   if (sub.isError) throw new Error(`iş gönderilemedi: ${errText(sub)}`);
   const jobId = sub.structuredContent!.jobId as string;
   log(`İş gönderildi: ${jobId}` + (settle?.transaction ? ` · ödeme ${settle.transaction}` : ""));
+  o.onSubmitted?.(jobId, settle?.transaction ?? null);
 
   // Sonuç MCP Tasks ile: görev oluşur, durum get_status ile izlenir.
   const created = await client.request(
@@ -78,7 +81,7 @@ export async function runScenario(client: Client, o: ScenarioOptions) {
     if (line !== last) log((last = line));
   }
   const result = (await client.experimental.tasks.getTaskResult(taskId, CallToolResultSchema)) as unknown as ToolResult;
-  const res = result.structuredContent as { status: string; outputs: Record<string, unknown>; payment: Record<string, unknown> | null };
+  const res = result.structuredContent as { status: string; outputs: Record<string, unknown>; verification?: Record<string, string>; elapsedMs?: number; spotchecks?: number; payment: Record<string, unknown> | null };
   log(`İş ${res.status === "COMPLETED" ? "tamamlandı" : "başarısız"} (görev durumu: ${status})`);
 
   // Worker ödemeleri ve iade iş kesinleşince planlanır; sonuçlanmalarını kısa bir süre bekle.
@@ -90,5 +93,5 @@ export async function runScenario(client: Client, o: ScenarioOptions) {
     await new Promise((r) => setTimeout(r, pollMs));
     payment = ((await call("get_status", { jobId })).structuredContent as { payment: Record<string, unknown> | null }).payment;
   }
-  return { jobId, quote, settle: settle as Settle | null, status: res.status, outputs: res.outputs, payment };
+  return { jobId, quote, settle: settle as Settle | null, status: res.status, outputs: res.outputs, verification: res.verification ?? {}, elapsedMs: res.elapsedMs ?? null, spotchecks: res.spotchecks ?? 0, payment };
 }

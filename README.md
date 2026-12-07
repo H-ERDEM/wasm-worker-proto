@@ -294,6 +294,21 @@ cd sim && python -m vcsim.replay              # docs/demo/replay-data.js'i yenid
 
 Sayfa tek bir koşuyu gösterir; stratejilerin istatistiksel karşılaştırması 30 tohumluk deneylerle yapılır (`docs/figures/hafta8/`).
 
+## Yapay zekâ ajanı (Hafta 11)
+
+`agent/`, doğal dildeki bir görevi DAG'e çeviren, bütçesini yöneten ve MCP üzerinden x402 ile otonom ödeme yapan ajandır. Planı Claude (araç kullanımıyla; `ANTHROPIC_API_KEY` varsa) ya da kural tabanlı yedek planlayıcı üretir. Planın denetimi (koordinatörün DAG doğrulaması, modül sınırları), bütçe kararı ve ödeme koddadır; Claude'a `submit_workflow` verilmez. Demo akışı: [`docs/demo/ajan-senaryosu.md`](docs/demo/ajan-senaryosu.md).
+
+```bash
+npm run agent -- --dry-run "Üç tane 128x96 görüntüyü 2 geçişle bulanıklaştır, her birinin özetini 500 tur al ve hepsini birleştir"
+npm run agent -- --budget 0.5 "64x48 bir görüntüyü 3 kez bulanıklaştır, sonra sonucu 1000 kez hashle"   # ödemeli (Devnet)
+```
+
+Seçenekler: `--budget` (toplam, `agent/.defter.json`'daki harcamalar düşülür), `--per-job`, `--planner auto|claude|kural`, `--model`, `--verifier`, `--scheduler`, `--json`. Her koşunun raporu `agent/runs/` altına yazılır.
+
+## Deneyler (Hafta 11–12)
+
+Simülasyon matrisi ve Playwright ile gerçek tarayıcı deneyleri: [`experiments/README.md`](experiments/README.md).
+
 ## Simülatör
 
 `sim/vcsim`, koordinatörle aynı sözleşme ve strateji anlamlarıyla çalışan bir SimPy simülatörüdür: worker oturumları ve kopmalar, hız dağılımı, hata modelleri (rastgele, colluding), itibar, sınama işi, maliyet.
