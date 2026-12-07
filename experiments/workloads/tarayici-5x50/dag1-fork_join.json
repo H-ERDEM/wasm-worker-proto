@@ -1,0 +1,683 @@
+{
+ "version": 0,
+ "jobId": "t12-1-fork_join",
+ "tasks": [
+  {
+   "id": "t0",
+   "module": "matmul",
+   "input": {
+    "seed": 350935388,
+    "n": 86
+   },
+   "deps": []
+  },
+  {
+   "id": "t1",
+   "module": "matmul",
+   "input": {
+    "seed": 2987463904,
+    "n": 99
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t2",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 645803
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t3",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 258903
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t4",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 948127
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t5",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 496732
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t6",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 209289
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t7",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 544821
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t8",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 899911
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t9",
+   "module": "matmul",
+   "input": {
+    "seed": 870087654,
+    "n": 174
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t10",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 343317
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t11",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 797947
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t12",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 205416
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t13",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 270194
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t14",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 705052
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t15",
+   "module": "matmul",
+   "input": {
+    "seed": 3226116565,
+    "n": 76
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t16",
+   "module": "matmul",
+   "input": {
+    "seed": 245906461,
+    "n": 145
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t17",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 799894
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t18",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 238452
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t19",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 536966
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t20",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 841588
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t21",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 777326
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t22",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 218256
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t23",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 940358
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t24",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 643203
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t25",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 150363
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t26",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 491259
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t27",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 929213
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t28",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 329921
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t29",
+   "module": "matmul",
+   "input": {
+    "seed": 28270427,
+    "n": 129
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t30",
+   "module": "matmul",
+   "input": {
+    "seed": 2082607735,
+    "n": 160
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t31",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 553779
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t32",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 252766
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t33",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 810833
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t34",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 747747
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t35",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 468310
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t36",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 415237
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t37",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 814032
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t38",
+   "module": "matmul",
+   "input": {
+    "seed": 1128258447,
+    "n": 76
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t39",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 242913
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t40",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 893162
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t41",
+   "module": "matmul",
+   "input": {
+    "seed": 1666853079,
+    "n": 119
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t42",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 584798
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t43",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 897409
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t44",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 280509
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t45",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 608107
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t46",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 823057
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t47",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 312474
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t48",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t0.output.hash"
+    },
+    "iterations": 847691
+   },
+   "deps": [
+    "t0"
+   ]
+  },
+  {
+   "id": "t49",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "t1.output.hash"
+    },
+    "iterations": 620755
+   },
+   "deps": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "t7",
+    "t8",
+    "t9",
+    "t10",
+    "t11",
+    "t12",
+    "t13",
+    "t14",
+    "t15",
+    "t16",
+    "t17",
+    "t18",
+    "t19",
+    "t20",
+    "t21",
+    "t22",
+    "t23",
+    "t24",
+    "t25",
+    "t26",
+    "t27",
+    "t28",
+    "t29",
+    "t30",
+    "t31",
+    "t32",
+    "t33",
+    "t34",
+    "t35",
+    "t36",
+    "t37",
+    "t38",
+    "t39",
+    "t40",
+    "t41",
+    "t42",
+    "t43",
+    "t44",
+    "t45",
+    "t46",
+    "t47",
+    "t48"
+   ]
+  }
+ ]
+}
