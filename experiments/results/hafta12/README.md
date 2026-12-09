@@ -26,7 +26,7 @@ sayfası (ayrı tarayıcı bağlamları), `cpu=high`. İş yükü `experiments/w
 
 **Mac ortamı (9 Aralık).** MacBook Air, Apple M4, 10 çekirdek, 16 GB; koordinatör `--host 0.0.0.0`,
 dış worker'lar aynı Mac'teki Chrome 158, Firefox ve Safari pencereleri (`--external 3`), headless
-Chromium 156. Telefon ağ yüzünden bağlanamadı (cihazlar arası erişim kapalı); telefon koşusu açık iş.
+Chromium 156. Telefon sayfayı açamadı (neden belirlenmedi: ağın cihazlar arası erişimi ya da güvenlik duvarı); telefon koşusu açık iş.
 72 koşunun hepsi tamamlandı: 360 iş COMPLETED, yanlış kabul, kayıp ve zaman aşımı yok. Koşu başına
 6–11 s (bulutta 32–46 s).
 
