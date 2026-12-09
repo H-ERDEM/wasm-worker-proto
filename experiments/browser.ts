@@ -21,7 +21,7 @@
  * --impl wasm|js, --resume (biten koşuları atla), --dry-run (yalnızca planı yaz).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { cpus, totalmem } from "node:os";
+import { cpus, networkInterfaces, totalmem } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium, type Browser, type BrowserContext } from "playwright";
 import { createServer } from "../coordinator/src/server.ts";
@@ -108,7 +108,8 @@ async function runOne(r: (typeof runs)[number]): Promise<void> {
   const dbPath = join(dir, "coordinator.db");
   for (const ext of ["", "-wal", "-shm"]) if (existsSync(dbPath + ext)) writeFileSync(dbPath + ext, ""); // önceki yarım koşu
   const s = await createServer({ dbPath, host, port, config: { scheduler: r.scheduler, verifier: r.verifier } });
-  const nFaulty = Math.round(fault.f * N);
+  // f toplam worker sayısına göre (dış cihazlar dahil); hatalı rol yalnızca headless sayfalara verilir.
+  const nFaulty = Math.min(N, Math.round(fault.f * (N + external)));
   const faulty = new Set(shuffled(N, 1000 * r.rep + 7).slice(0, nFaulty));
   const contexts: BrowserContext[] = [];
   const t0 = Date.now();
@@ -138,7 +139,9 @@ async function runOne(r: (typeof runs)[number]): Promise<void> {
     while (s.coord.listWorkers().length < want) {
       if (Date.now() > waitUntil) throw new Error(`worker bekleniyor: ${s.coord.listWorkers().length}/${want}`);
       if (external && !announced) {
-        console.log(`  ${external} dış cihaz bekleniyor: ${s.url.replace("127.0.0.1", host === "0.0.0.0" ? "<bu makinenin IP'si>" : "127.0.0.1")}/volunteer.html?autostart=1&cpu=high`);
+        const lan = Object.values(networkInterfaces()).flat().find((a) => a && a.family === "IPv4" && !a.internal)?.address;
+        const base = host === "0.0.0.0" ? s.url.replace(/\/\/[^:/]+/, `//${lan ?? "<bu makinenin IP'si>"}`) : s.url;
+        console.log(`  ${external} dış cihaz bekleniyor (şu an ${s.coord.listWorkers().length - N}/${external}): ${base}/volunteer.html?autostart=1&cpu=high`);
         announced = true;
       }
       await sleep(200);
