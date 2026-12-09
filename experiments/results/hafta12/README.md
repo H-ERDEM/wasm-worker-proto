@@ -14,6 +14,9 @@ Analiz, istatistik testleri ve grafikler 13. haftada.
 | Duyarlılık: s = 0,5 (f = %10–30) ve f = %40; sabit 2'li ve uyarlanabilir, 3 zamanlama | 1440 | `sim/h12-duyarlilik` |
 | Gerçek tarayıcı: 3 zamanlama × {sabit 2'li, uyarlanabilir} × {hatasız, rastgele f = %20} × 5 tekrar | 60 | `tarayici/` |
 | Tarayıcı matrisinin simülatör karşılığı (aynı iş yükü, 15 worker, ölçülen hızlar) × 30 tohum | 360 | `sim/h12-tarayici-sim` |
+| **Mac, gerçek tarayıcılar** (9 Aralık): 6 headless + Chrome, Firefox, Safari; aynı 12 konfigürasyon × 3 tekrar | 36 | `cihaz-karisik/` |
+| Mac, 6 headless + 5 Chrome sekmesi (aynı gün, ilk deneme; tarayıcı çeşitliliği yok) × 3 tekrar | 36 | `mac-chrome/` |
+| Mac kümesinin simülatör karşılığı (9 worker, Mac'te ölçülen hızlar ve gecikme) × 30 tohum | 360 | `sim/h12-mac-sim` |
 
 **Tarayıcı ortamı.** Bulut makinesi (2 vCPU, 7 GB), Chromium 1243 headless, koşu başına 15 gönüllü
 sayfası (ayrı tarayıcı bağlamları), `cpu=high`. İş yükü `experiments/workloads/tarayici-5x50`
@@ -21,22 +24,39 @@ sayfası (ayrı tarayıcı bağlamları), `cpu=high`. İş yükü `experiments/w
 60 koşunun hepsi tamamlandı: 300 iş COMPLETED, kayıp ve zaman aşımı yok. Koşu başına meta veri
 `tarayici/kosular/*.json`.
 
+**Mac ortamı (9 Aralık).** MacBook Air, Apple M4, 10 çekirdek, 16 GB; koordinatör `--host 0.0.0.0`,
+dış worker'lar aynı Mac'teki Chrome 158, Firefox ve Safari pencereleri (`--external 3`), headless
+Chromium 156. Telefon ağ yüzünden bağlanamadı (cihazlar arası erişim kapalı); telefon koşusu açık iş.
+72 koşunun hepsi tamamlandı: 360 iş COMPLETED, yanlış kabul, kayıp ve zaman aşımı yok. Koşu başına
+6–11 s (bulutta 32–46 s).
+
 ## İlk gözlemler (ayrıntılı analiz 13. haftada)
 
 1. **Gerçek tarayıcıda maliyet.** Uyarlanabilir strateji iş başına maliyeti sabit 2'liye göre
-   hatasızda %10,3, rastgele f = %20'de %11,9 düşürdü (0,090 / 0,088 ile 0,100 USDC). Simülatörde
+   Mac'te (Chrome, Firefox, Safari) hatasızda %19,1, rastgele f = %20'de %12,1; bulutta hatasızda
+   %10,3, rastgele f = %20'de %11,9 düşürdü (0,090 / 0,088 ile 0,100 USDC). Simülatörde
    aynı düzeylerde aynı yönde, %12–17. Rastgele modelde iki strateji de hiç yanlış sonuç kabul etmedi. Uyarlanabilir
    stratejide hatalı sayfalar koşu başına ortalama 8–12 kez sınama işinde yakalandı.
 2. **Tarayıcıda makespan sıralaması simülatörün tersi.** Hatasız durumda sabit 2'li 32–37 s,
-   uyarlanabilir 35–40 s. Bulut koşusunda 15 tarayıcı 2 çekirdeği paylaşır, makespan toplam iş
-   miktarına bağlanır; uyarlanabilir stratejinin sınama işleri (≈ 50) ve ikinci kopyaları bu
-   toplamı sabit 2'li kadar tutar. Simülatör worker'ları bağımsız sayar.
-3. **RQ3 için bu ortam uygun değil.** Ölçülen hızlarla kalibre edilen simülatör makespan'i
+   uyarlanabilir 35–40 s (bulut); Mac'te de aynı yön: sabit 2'li 6,0–6,1 s, uyarlanabilir 6,8–7,4 s.
+   Mac'te çekirdek başına yaklaşık bir worker düştüğü için bunun tek nedeni CPU paylaşımı değil
+   (ilk yorum düzeltildi). Olası neden: 250 kısa görevlik iş yükünde worker'ların çoğu sonuç
+   güvenilir eşiğine (≈ 20 doğrulanmış sonuç) işin sonlarına doğru ulaşıyor; o zamana kadar
+   uyarlanabilir strateji sabit 2'li kadar kopya açıyor, üstüne sınama işleri (≈ %10) ekleniyor.
+   Simülatör ise uyarlanabiliri her iki ortamda da daha hızlı buluyor. 13. haftada iş yükü
+   uzunluğuna göre incelenecek.
+3. **RQ3: bulut ortamı uygun değil, Mac ortamı uygun.** Bulut: Ölçülen hızlarla kalibre edilen simülatör makespan'i
    %29–135 fazla tahmin etti (maliyeti ise ±%4,2 içinde). Ölçülen hız, 15 sayfanın aynı anda
    çalıştığı en yoğun anın hızıdır; zincir DAG'in sonu gibi seyrek anlarda gerçek hız çok daha
    yüksektir. Sapmanın %15 ölçütüyle sınanması için iki yol var (13. hafta kararı): Mac ve
    telefonla çekirdek başına az worker'lı koşu, ya da simülatöre paylaşılan CPU (processor
    sharing) modeli.
+   **Mac:** Mac'te ölçülen hızlar (sha_chain 5002, matmul 929.488 işlem/ms; worker'lar arası
+   log-sapma 0,10) ve ölçülen kopya gecikmesiyle (medyan 0,7 ms; varsayılan 20 ms yerine 1 ms;
+   `sim/configs/mac-h12.json`) simülatörün makespan sapması ortalama **%13,0**, 12 konfigürasyonun
+   8'inde ≤ %15 (en kötü %22,7); maliyet sapması ≤ %3,8. Uyarı: kalibrasyon aynı veriden yapıldı
+   (örneklem içi); 13. haftada ayrı bir doğrulama koşusuyla sınanmalı. Gecikme 20 ms bırakılınca
+   sapma ortalama %27.
 4. **Sınama oranı q colluding hatayı değiştirmiyor.** İtibar ağırlıklı + uyarlanabilir, colluding
    modelde q = 0'dan 0,20'ye hatalı sonuç oranı aynı kalıyor (f = %20'de %7,6–8,0), maliyet %22
    artıyor. Colluder'lar sınamada yakalandığı için tek kopya moduna geçemiyor; hatalar iki
