@@ -1,0 +1,25 @@
+{
+  "_comment": "Hafta 12 Mac (Apple M4, 10 çekirdek): 6 headless + Chrome, Firefox, Safari = 9 worker; hızlar experiments/data/browser/h12-cihaz-karisik/speeds.csv'den (medyan işlem/ms, worker'lar arası log-sapma sha_chain, ilk yükleme medyanı). dag_files yolları depo köküne göre. network_ms = 1: koordinatör kayıtlarında kopya başına (dönüş − atama − çalışma süresi) medyanı 0,7 ms.",
+  "workload": {
+    "dag_files": [
+      "experiments/workloads/tarayici-5x50/dag0-chain.json",
+      "experiments/workloads/tarayici-5x50/dag1-fork_join.json",
+      "experiments/workloads/tarayici-5x50/dag2-layered.json",
+      "experiments/workloads/tarayici-5x50/dag3-layered.json",
+      "experiments/workloads/tarayici-5x50/dag4-fork_join.json"
+    ]
+  },
+  "workers": {
+    "initial": 9,
+    "speed_sigma": 0.096,
+    "speed_noise_sigma": 0.1,
+    "base_rate": {
+      "sha_chain": 5002,
+      "matmul": 929488,
+      "image_blur": 50000,
+      "debug_panic": 1
+    },
+    "network_ms": 1,
+    "load_ms": 39
+  }
+}

@@ -21,7 +21,7 @@
  * --impl wasm|js, --resume (biten koşuları atla), --dry-run (yalnızca planı yaz).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { cpus, totalmem } from "node:os";
+import { cpus, networkInterfaces, totalmem } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium, type Browser, type BrowserContext } from "playwright";
 import { createServer } from "../coordinator/src/server.ts";
@@ -73,6 +73,13 @@ function shuffled(n: number, seed: number): number[] {
   return idx;
 }
 
+/** Kullanıcı aracısından kısa ad: "Safari (masaüstü)", "Chrome (telefon)". */
+function uaName(ua: string | null, cls: string): string {
+  const u = ua ?? "";
+  const name = /Firefox\//.test(u) ? "Firefox" : /Edg\//.test(u) ? "Edge" : /Chrome\/|CriOS\//.test(u) ? "Chrome" : /Safari\//.test(u) ? "Safari" : "bilinmeyen";
+  return `${name} (${cls === "desktop" ? "masaüstü" : cls === "mobile" ? "telefon" : cls})`;
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const configs = schedulers.flatMap((sc) => verifiers.flatMap((v) => faults.map((fs) => ({ scheduler: sc, verifier: v, fault: fs }))));
 const runs = configs.flatMap((c) => reps.map((rep) => ({ ...c, rep })));
@@ -108,7 +115,8 @@ async function runOne(r: (typeof runs)[number]): Promise<void> {
   const dbPath = join(dir, "coordinator.db");
   for (const ext of ["", "-wal", "-shm"]) if (existsSync(dbPath + ext)) writeFileSync(dbPath + ext, ""); // önceki yarım koşu
   const s = await createServer({ dbPath, host, port, config: { scheduler: r.scheduler, verifier: r.verifier } });
-  const nFaulty = Math.round(fault.f * N);
+  // f toplam worker sayısına göre (dış cihazlar dahil); hatalı rol yalnızca headless sayfalara verilir.
+  const nFaulty = Math.min(N, Math.round(fault.f * (N + external)));
   const faulty = new Set(shuffled(N, 1000 * r.rep + 7).slice(0, nFaulty));
   const contexts: BrowserContext[] = [];
   const t0 = Date.now();
@@ -138,12 +146,19 @@ async function runOne(r: (typeof runs)[number]): Promise<void> {
     while (s.coord.listWorkers().length < want) {
       if (Date.now() > waitUntil) throw new Error(`worker bekleniyor: ${s.coord.listWorkers().length}/${want}`);
       if (external && !announced) {
-        console.log(`  ${external} dış cihaz bekleniyor: ${s.url.replace("127.0.0.1", host === "0.0.0.0" ? "<bu makinenin IP'si>" : "127.0.0.1")}/volunteer.html?autostart=1&cpu=high`);
+        const lan = Object.values(networkInterfaces()).flat().find((a) => a && a.family === "IPv4" && !a.internal)?.address;
+        const base = host === "0.0.0.0" ? s.url.replace(/\/\/[^:/]+/, `//${lan ?? "<bu makinenin IP'si>"}`) : s.url;
+        console.log(`  ${external} dış cihaz bekleniyor: ${base}/volunteer.html?autostart=1&cpu=high`);
         announced = true;
       }
       await sleep(200);
     }
     meta.workerIds = s.coord.listWorkers().map((w) => ({ id: w.id, userAgent: w.userAgent, deviceClass: w.deviceClass }));
+    if (external) {
+      // Hangi dış cihazların bağlandığını yaz (eski sekmeler de kendiliğinden yeniden bağlanır).
+      const ext = (meta.workerIds as { userAgent: string | null; deviceClass: string }[]).filter((w) => !/HeadlessChrome/.test(w.userAgent ?? ""));
+      console.log(`  dış cihazlar (${ext.length}): ${ext.map((w) => uaName(w.userAgent, w.deviceClass)).join(", ")}`);
+    }
     meta.connectedMs = Date.now() - t0;
 
     // İş yükünü aynı anda gönder.
