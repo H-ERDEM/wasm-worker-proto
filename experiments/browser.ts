@@ -73,6 +73,13 @@ function shuffled(n: number, seed: number): number[] {
   return idx;
 }
 
+/** Kullanıcı aracısından kısa ad: "Safari (masaüstü)", "Chrome (telefon)". */
+function uaName(ua: string | null, cls: string): string {
+  const u = ua ?? "";
+  const name = /Firefox\//.test(u) ? "Firefox" : /Edg\//.test(u) ? "Edge" : /Chrome\/|CriOS\//.test(u) ? "Chrome" : /Safari\//.test(u) ? "Safari" : "bilinmeyen";
+  return `${name} (${cls === "desktop" ? "masaüstü" : cls === "mobile" ? "telefon" : cls})`;
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const configs = schedulers.flatMap((sc) => verifiers.flatMap((v) => faults.map((fs) => ({ scheduler: sc, verifier: v, fault: fs }))));
 const runs = configs.flatMap((c) => reps.map((rep) => ({ ...c, rep })));
@@ -141,12 +148,17 @@ async function runOne(r: (typeof runs)[number]): Promise<void> {
       if (external && !announced) {
         const lan = Object.values(networkInterfaces()).flat().find((a) => a && a.family === "IPv4" && !a.internal)?.address;
         const base = host === "0.0.0.0" ? s.url.replace(/\/\/[^:/]+/, `//${lan ?? "<bu makinenin IP'si>"}`) : s.url;
-        console.log(`  ${external} dış cihaz bekleniyor (şu an ${s.coord.listWorkers().length - N}/${external}): ${base}/volunteer.html?autostart=1&cpu=high`);
+        console.log(`  ${external} dış cihaz bekleniyor: ${base}/volunteer.html?autostart=1&cpu=high`);
         announced = true;
       }
       await sleep(200);
     }
     meta.workerIds = s.coord.listWorkers().map((w) => ({ id: w.id, userAgent: w.userAgent, deviceClass: w.deviceClass }));
+    if (external) {
+      // Hangi dış cihazların bağlandığını yaz (eski sekmeler de kendiliğinden yeniden bağlanır).
+      const ext = (meta.workerIds as { userAgent: string | null; deviceClass: string }[]).filter((w) => !/HeadlessChrome/.test(w.userAgent ?? ""));
+      console.log(`  dış cihazlar (${ext.length}): ${ext.map((w) => uaName(w.userAgent, w.deviceClass)).join(", ")}`);
+    }
     meta.connectedMs = Date.now() - t0;
 
     // İş yükünü aynı anda gönder.
