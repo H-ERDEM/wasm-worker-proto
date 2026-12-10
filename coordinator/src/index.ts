@@ -43,7 +43,7 @@ const server = await createServer({
 });
 console.log(`Koordinatör çalışıyor: ${server.url}  (worker WebSocket: ${server.wsUrl})`);
 console.log(`Varsayılan zamanlayıcı: ${server.coord.scheduler.name}, doğrulayıcı: ${server.coord.verifier.name} (iş başına ?scheduler=&verifier= ile değişir)`);
-console.log(`Sınama işi kâhini: ${server.coord.oracle.impl}; WASM paketi: ${server.coord.wasmHash ?? "derlenmemiş"}`);
+console.log(`Sınama işi kâhini: ${server.coord.asyncOracle?.impl ?? server.coord.oracle.impl}; WASM paketi: ${server.coord.wasmHash ?? "derlenmemiş"}`);
 console.log(server.payments
   ? `Ödeme: x402 açık (Devnet USDC, alıcı ${server.payments.payTo}); POST /jobs ödemesiz 402 döner`
   : "Ödeme: kapalı (PAYMENTS=1 ile açılır)");

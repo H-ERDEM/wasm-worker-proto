@@ -6,7 +6,7 @@ import { Db } from "./db/db.ts";
 import { httpHandler } from "./api/http.ts";
 import { attachHub } from "./ws/hub.ts";
 import { bundleHash, DEFAULT_WASM_PATH } from "./modules.ts";
-import { loadOracle, type Oracle } from "./oracle.ts";
+import { loadOracle, loadThreadOracle, type Oracle } from "./oracle.ts";
 import { JobPayments, type PaymentOptions } from "./api/payments.ts";
 import { DemoBuyer, type PayingFetchFactory } from "./api/demo-buyer.ts";
 import { PayoutService, type Chain, type PayoutOptions } from "./payouts.ts";
@@ -20,6 +20,11 @@ export interface ServerOptions {
   wasmPath?: string;
   /** Sınama işi kâhini; varsayılan: pkg/ derlenmişse Node'da WASM, değilse saf JS. */
   oracle?: Oracle;
+  /**
+   * "main" (varsayılan): sınama işinin beklenen çıktısı ana iş parçacığında, gönderimden önce.
+   * "thread": ayrı iş parçacığında; sınama işi beklemeden gönderilir. Ortam değişkeni ORACLE_MODE.
+   */
+  oracleMode?: "main" | "thread";
   /** [0, 1) rastgele sayı üreteci (testler için). */
   random?: () => number;
   /** Verilirse POST /jobs x402 ödemesinin arkasına alınır (Devnet USDC, üst sınır). */
@@ -35,7 +40,10 @@ export interface ServerOptions {
 
 export async function createServer(opts: ServerOptions = {}) {
   const db = new Db(opts.dbPath ?? ":memory:");
+  const oracleMode = opts.oracleMode ?? (process.env.ORACLE_MODE === "thread" ? "thread" : "main");
+  const asyncOracle = oracleMode === "thread" ? await loadThreadOracle() : undefined;
   const coord = new Coordinator(loadConfig(opts.config), db, {
+    asyncOracle,
     wasmHash: bundleHash(opts.wasmPath ?? DEFAULT_WASM_PATH),
     oracle: opts.oracle ?? (await loadOracle()),
     random: opts.random,
@@ -74,6 +82,7 @@ export async function createServer(opts: ServerOptions = {}) {
     async close() {
       coord.stop();
       payouts?.stop();
+      await asyncOracle?.close();
       for (const c of wss.clients) c.terminate();
       await new Promise<void>((resolve) => wss.close(() => resolve()));
       await new Promise<void>((resolve) => http.close(() => resolve()));
