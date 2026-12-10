@@ -52,3 +52,15 @@ test("defter dosyası: harcamalar sonraki çalıştırmada da bütçeden düşü
   assert.equal(b.availableAtomic(), 40_000);
   assert.equal(b.entries[0].jobId, "job_3");
 });
+
+test("imza sınırı rezervasyonun kendisi; kalan bütçe dar olsa da rezervasyon ödenebilir", () => {
+  // 10 Aralık provası: bütçe 0,03, önceden harcanan 0,013, üst sınır 0,011112. Rezervasyon kalan
+  // bütçeden düşüldükten sonra imza sınırı kalan bütçeye (0,005888) göre hesaplanınca ödeme reddediliyordu.
+  const b = new Budget({ totalAtomic: 30_000 });
+  const old = b.reserve("önceki iş", 13_000);
+  b.markPaid(old, "job_0", "TX0");
+  assert.equal(b.signableAtomic(), 0, "ayrılmış rezervasyon yokken hiçbir ödeme imzalanmaz");
+  b.reserve("yeni iş", 11_112);
+  assert.equal(b.availableAtomic(), 5_888);
+  assert.equal(b.signableAtomic(), 11_112, "imza sınırı rezervasyonun üst sınırı");
+});

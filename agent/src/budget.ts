@@ -73,6 +73,16 @@ export class Budget {
     return this.entries.filter((e) => (e.refundAtomic ?? 0) > 0 && e.refundStatus !== "confirmed").reduce((s, e) => s + (e.refundAtomic ?? 0), 0);
   }
 
+  /**
+   * x402 istemcisinin imzalayabileceği en fazla tutar: ödeme öncesi ayrılmış (reserved) rezervasyonun
+   * üst sınırı. Rezervasyon zaten kalan bütçeden düşüldüğü için burada limitFor() kullanılamaz:
+   * o, rezervasyonun kendisini ikinci kez düşer ve kalan bütçe dar olduğunda ödeme reddedilirdi.
+   * Ayrılmış rezervasyon yoksa 0 (hiçbir ödeme imzalanmaz).
+   */
+  signableAtomic(): number {
+    return this.entries.filter((e) => e.status === "reserved").at(-1)?.capAtomic ?? 0;
+  }
+
   availableAtomic(): number {
     return Math.max(0, this.totalAtomic - this.spentAtomic() - this.reservedAtomic());
   }

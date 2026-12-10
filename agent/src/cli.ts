@@ -62,7 +62,7 @@ async function devnetPay(pr: PaymentRequired): Promise<unknown> {
   const { ExactSvmScheme } = await import("@x402/svm/exact/client");
   const { devnetPolicyWithMax, requireEnv } = await import("../../payments/x402-proto/src/config.ts");
   const signer = await createKeyPairSignerFromBytes(base58.decode(requireEnv("BUYER_PRIVATE_KEY")));
-  const max = BigInt(budget.limitFor());
+  const max = BigInt(budget.signableAtomic());
   const client = new x402Client().register("solana:*", new ExactSvmScheme(signer)).registerPolicy(devnetPolicyWithMax(max));
   return client.createPaymentPayload(pr as never);
 }
