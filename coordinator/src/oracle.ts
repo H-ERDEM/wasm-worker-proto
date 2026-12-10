@@ -52,3 +52,45 @@ export function spotInput(module: string, inputResolved: string): string | null 
       return null;
   }
 }
+
+/**
+ * Kâhini ana iş parçacığının dışında çalıştırır (Hafta 12 ek ölçüm). Ana iş parçacığı beklenen çıktıyı
+ * beklemeden sınama işini gönderir; sonuç geldiğinde karar beklenen çıktı hazır olunca verilir.
+ */
+export interface AsyncOracle {
+  impl: string;
+  run(module: string, input: string): Promise<{ output: string; ms: number }>;
+  close(): Promise<void>;
+}
+
+export async function loadThreadOracle(): Promise<AsyncOracle> {
+  const { Worker } = await import("node:worker_threads");
+  const w = new Worker(new URL("./oracle-thread.ts", import.meta.url));
+  const pending = new Map<number, { resolve: (v: { output: string; ms: number }) => void; reject: (e: Error) => void }>();
+  let next = 1;
+  const impl = await new Promise<string>((resolve, reject) => {
+    w.once("error", reject);
+    w.once("message", (m: { ready: boolean; impl: string }) => resolve(`${m.impl}, ayrı iş parçacığı`));
+  });
+  w.on("message", (m: { id?: number; output?: string; error?: string; ms: number }) => {
+    const p = m.id !== undefined ? pending.get(m.id) : undefined;
+    if (!p) return;
+    pending.delete(m.id!);
+    if (m.error !== undefined) p.reject(new Error(m.error));
+    else p.resolve({ output: m.output!, ms: m.ms });
+  });
+  w.unref();
+  return {
+    impl,
+    run(module, input) {
+      const id = next++;
+      return new Promise((resolve, reject) => {
+        pending.set(id, { resolve, reject });
+        w.postMessage({ id, module, input });
+      });
+    },
+    async close() {
+      await w.terminate();
+    },
+  };
+}

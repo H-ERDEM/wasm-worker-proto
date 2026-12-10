@@ -18,10 +18,12 @@
  * arasında açık kalabilir. Dış worker'lar hatasız sayılır.
  *
  * Seçenekler: --chromium <yol> (ya da CHROMIUM_PATH), --cpu high|medium, --timeout-min 20,
- * --impl wasm|js, --resume (biten koşuları atla), --dry-run (yalnızca planı yaz).
+ * --impl wasm|js, --resume (biten koşuları atla), --dry-run (yalnızca planı yaz),
+ * --oracle thread|main (sınama işi kâhini ayrı iş parçacığında, varsayılan; main = Hafta 12 davranışı).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus, networkInterfaces, totalmem } from "node:os";
+import { monitorEventLoopDelay } from "node:perf_hooks";
 import { join, resolve } from "node:path";
 import { chromium, type Browser, type BrowserContext } from "playwright";
 import { createServer } from "../coordinator/src/server.ts";
@@ -49,6 +51,8 @@ const workloadDir = resolve(ROOT, flag("--workload", "experiments/workloads/tara
 const outDir = resolve(ROOT, flag("--out", `experiments/data/browser/${name}`)!);
 const cpu = flag("--cpu", "high")!;
 const impl = flag("--impl", "wasm")!;
+const oracleMode = flag("--oracle", "thread") as "main" | "thread";
+if (oracleMode !== "main" && oracleMode !== "thread") throw new Error(`--oracle main|thread olmalı: ${oracleMode}`);
 const timeoutMs = Number(flag("--timeout-min", "20")) * 60_000;
 const host = flag("--host", "127.0.0.1")!;
 const port = Number(flag("--port", "0"));
@@ -114,7 +118,7 @@ async function runOne(r: (typeof runs)[number]): Promise<void> {
   const fault = parseFault(r.fault);
   const dbPath = join(dir, "coordinator.db");
   for (const ext of ["", "-wal", "-shm"]) if (existsSync(dbPath + ext)) writeFileSync(dbPath + ext, ""); // önceki yarım koşu
-  const s = await createServer({ dbPath, host, port, config: { scheduler: r.scheduler, verifier: r.verifier } });
+  const s = await createServer({ dbPath, host, port, oracleMode, config: { scheduler: r.scheduler, verifier: r.verifier } });
   // f toplam worker sayısına göre (dış cihazlar dahil); hatalı rol yalnızca headless sayfalara verilir.
   const nFaulty = Math.min(N, Math.round(fault.f * (N + external)));
   const faulty = new Set(shuffled(N, 1000 * r.rep + 7).slice(0, nFaulty));
@@ -122,7 +126,7 @@ async function runOne(r: (typeof runs)[number]): Promise<void> {
   const t0 = Date.now();
   const meta: Record<string, unknown> = {
     status: "running", ...r, faultModel: fault.model, f: fault.f, s: fault.s, workers: N, external, faultyIdx: [...faulty].sort((a, b) => a - b),
-    cpu, impl, workload: workloadDir.replace(`${ROOT}/`, ""), dags: dags.map((d) => d.file),
+    cpu, impl, oracleMode, workload: workloadDir.replace(`${ROOT}/`, ""), dags: dags.map((d) => d.file),
     machine: { cpus: cpus().length, cpuModel: cpus()[0]?.model, memGb: Math.round(totalmem() / 2 ** 30), node: process.version },
     startedAt: new Date(t0).toISOString(),
   };
@@ -162,6 +166,8 @@ async function runOne(r: (typeof runs)[number]): Promise<void> {
     meta.connectedMs = Date.now() - t0;
 
     // İş yükünü aynı anda gönder.
+    const loop = monitorEventLoopDelay({ resolution: 10 });
+    loop.enable();
     const tSubmit = Date.now();
     const jobIds: string[] = [];
     for (const d of dags) {
@@ -192,6 +198,10 @@ async function runOne(r: (typeof runs)[number]): Promise<void> {
     while (Date.now() < settleUntil && spotsRunning() > 0) await sleep(200);
     meta.status = "done";
     meta.wallMs = Date.now() - tSubmit;
+    loop.disable();
+    // Ana iş parçacığının (koordinatör) ne kadar bloke kaldığı: olay döngüsü gecikmesi ve kâhin süresi.
+    meta.eventLoop = { meanMs: loop.mean / 1e6, p99Ms: loop.percentile(99) / 1e6, maxMs: loop.max / 1e6 };
+    meta.coordStats = { ...s.coord.stats };
     meta.jobStatus = jobIds.map((id) => s.coord.getJob(id)!.status);
     console.log(`\r  ${label(r)}: ${(meta.wallMs as number / 1000).toFixed(1)} s, ${(meta.jobStatus as string[]).join("/")}          `);
   } catch (e) {

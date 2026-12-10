@@ -45,6 +45,13 @@ Chromium 156. Telefon sayfayı açamadı (neden belirlenmedi: ağın cihazlar ar
    uyarlanabilir strateji sabit 2'li kadar kopya açıyor, üstüne sınama işleri (≈ %10) ekleniyor.
    Simülatör ise uyarlanabiliri her iki ortamda da daha hızlı buluyor. 13. haftada iş yükü
    uzunluğuna göre incelenecek.
+   **Düzeltme (10 Aralık, ölçüldü):** Asıl neden koordinatördü. Sınama işi kâhini beklenen çıktıyı
+   ana iş parçacığında, işi göndermeden önce hesaplıyordu; bu sürede dağıtım duruyordu. Mac'te
+   (9 headless, FIFO, hatasız, 5 tekrar) kâhin uyarlanabilir koşuların makespan'inin %40'ını aldı.
+   Kâhin ayrı iş parçacığına alınınca uyarlanabilir 7,05 s → 5,55 s (−%21), sabit 2'li 6,18 → 6,15 s;
+   uyarlanabilir sabit 2'liden %10 hızlı (Mac simülasyonunun tahmini: %10). Bu yüzden yukarıdaki
+   uyarlanabilir makespan değerleri bu bedeli içerir; maliyet ve hata değerleri etkilenmez.
+   Artık varsayılan ayrı iş parçacığı (`ORACLE_MODE=thread`; ölçüm `experiments/oracle_report.py`).
 3. **RQ3: bulut ortamı uygun değil, Mac ortamı uygun.** Bulut: Ölçülen hızlarla kalibre edilen simülatör makespan'i
    %29–135 fazla tahmin etti (maliyeti ise ±%4,2 içinde). Ölçülen hız, 15 sayfanın aynı anda
    çalıştığı en yoğun anın hızıdır; zincir DAG'in sonu gibi seyrek anlarda gerçek hız çok daha

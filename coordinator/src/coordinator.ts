@@ -3,7 +3,8 @@ import type { PlanEntry } from "./payouts.ts";
 import type { Config } from "./config.ts";
 import { Db } from "./db/db.ts";
 import { moduleRegistry, type ModuleInfo } from "./modules.ts";
-import { jsOracle, spotInput, type Oracle } from "./oracle.ts";
+import { performance } from "node:perf_hooks";
+import { jsOracle, spotInput, type AsyncOracle, type Oracle } from "./oracle.ts";
 import { canonicalJson, DagError, resolveRefs, taskCost, validateDag, type Dag, type DagTask } from "./queue/dag.ts";
 import { isTrusted, replicationEvents, score, update, validateParams, type RepEventKind, type RepParams } from "./reputation.ts";
 import {
@@ -68,7 +69,8 @@ interface Replica {
   deadlineAt: number | null;
   aloneOk: boolean;
   /** Sınama işiyse beklenen çıktı, yansıtıldığı iş ve maliyeti (gerçek görevinkiyle aynı); gerçek kopyada null. */
-  spot: { jobId: string; expected: string; cost: number } | null;
+  /** expected null: kâhin ayrı iş parçacığında henüz hesaplamadı (ORACLE_MODE=thread). */
+  spot: { jobId: string; expected: string | null; cost: number; resultPending?: boolean; oracleFailed?: boolean } | null;
 }
 
 interface Job {
@@ -147,6 +149,11 @@ export interface CoordinatorOptions {
   wasmHash?: string | null;
   /** Sınama işlerinin beklenen çıktısı (varsayılan saf JS; sunucu WASM'ı yükler). */
   oracle?: Oracle;
+  /**
+   * Verilirse sınama işinin beklenen çıktısı ana iş parçacığının dışında hesaplanır; sınama işi
+   * beklemeden gönderilir (Hafta 12 ek ölçüm: kâhinin dağıtımı bekletip bekletmediği).
+   */
+  asyncOracle?: AsyncOracle;
   /** [0, 1) rastgele sayı üreteci (testlerde belirlenimci yapılabilir). */
   random?: () => number;
   /**
@@ -179,7 +186,12 @@ export class Coordinator {
   readonly modules: ModuleInfo[];
   readonly rep: RepParams;
   readonly oracle: Oracle;
-  readonly stats = { tasksInvalidated: 0, lateDetectedWrong: 0, spotchecks: 0, spotFails: 0 };
+  readonly asyncOracle: AsyncOracle | null;
+  /**
+   * oracleMainMs: kâhinin ana iş parçacığını meşgul ettiği toplam süre (bu sürede dağıtım ve sonuç
+   * işleme durur). oracleThreadMs: ayrı iş parçacığındaki hesaplama süresi (dağıtımı bekletmez).
+   */
+  readonly stats = { tasksInvalidated: 0, lateDetectedWrong: 0, spotchecks: 0, spotFails: 0, oracleMainMs: 0, oracleThreadMs: 0, oracleMaxMs: 0 };
 
   private workers = new Map<string, Worker>();
   private jobs = new Map<string, Job>();
@@ -202,6 +214,7 @@ export class Coordinator {
     this.modules = moduleRegistry(this.wasmHash);
     this.rep = validateParams(cfg.reputation);
     this.oracle = opts.oracle ?? jsOracle;
+    this.asyncOracle = opts.asyncOracle ?? null;
     this.random = opts.random ?? Math.random;
     this.onSettled = opts.onSettled ?? null;
     this.scheduler = Coordinator.schedulerNamed(cfg.scheduler);
@@ -636,7 +649,10 @@ export class Coordinator {
    */
   private maybeSettle(job: Job): void {
     if (job.state === "RUNNING" || this.settled.has(job.id)) return;
-    if (job.spotIds.some((id) => this.replicas.get(id)?.state === "ASSIGNED")) return;
+    if (job.spotIds.some((id) => {
+      const r = this.replicas.get(id);
+      return r?.state === "ASSIGNED" || (r?.state === "RETURNED_OK" && r.spot?.expected === null && !r.spot.oracleFailed);
+    })) return;
     this.settled.add(job.id);
     const paid = this.db.all("SELECT payer FROM jobs WHERE id = ?", job.id)[0]?.payer;
     if (paid) this.onSettled?.(job.id);
@@ -705,12 +721,19 @@ export class Coordinator {
   private assignSpot(w: Worker, real: Task, job: Job): boolean {
     const input = real.inputResolved ? spotInput(real.def.module, real.inputResolved) : null;
     if (!input) return false;
-    let expected: string;
-    try {
-      expected = this.oracle.run(real.def.module, input);
-    } catch (e) {
-      this.db.log("error", "spot_oracle_failed", { module: real.def.module, error: String(e) });
-      return false;
+    let expected: string | null = null;
+    let oracleMs = 0;
+    if (!this.asyncOracle) {
+      const t0 = performance.now();
+      try {
+        expected = this.oracle.run(real.def.module, input);
+      } catch (e) {
+        this.db.log("error", "spot_oracle_failed", { module: real.def.module, error: String(e) });
+        return false;
+      }
+      oracleMs = performance.now() - t0;
+      this.stats.oracleMainMs += oracleMs;
+      this.stats.oracleMaxMs = Math.max(this.stats.oracleMaxMs, oracleMs);
     }
     const now = Date.now();
     const key = `spot/${String(this.nextSpot++).padStart(6, "0")}`;
@@ -726,7 +749,8 @@ export class Coordinator {
       id: r.id, task_id: key, is_spotcheck: 1, expected_output: expected, state: r.state, created_at: now,
       worker_id: w.id, assigned_at: now, deadline_at: r.deadlineAt,
     });
-    this.db.log("info", "spotcheck_assigned", { replicaId: r.id, workerId: w.id, module: real.def.module, cost: real.cost, jobId: job.id });
+    this.db.log("info", "spotcheck_assigned", { replicaId: r.id, workerId: w.id, module: real.def.module, cost: real.cost, jobId: job.id, oracleMs: Math.round(oracleMs * 10) / 10, oracle: this.asyncOracle ? "thread" : "main" });
+    if (this.asyncOracle) this.resolveSpotAsync(r, real.def.module, input);
     w.conn.send({
       type: "assign", replicaId: r.id, module: real.def.module, input, deadlineMs: this.cfg.taskTimeoutMs,
       ...(real.moduleHash ? { moduleHash: real.moduleHash } : {}),
@@ -734,11 +758,45 @@ export class Coordinator {
     return true;
   }
 
+  /** Ayrı iş parçacığındaki kâhinin cevabı gelince beklenen çıktıyı yazar; sonuç önce geldiyse şimdi karar verir. */
+  private resolveSpotAsync(r: Replica, module: string, input: string): void {
+    this.asyncOracle!.run(module, input).then(
+      ({ output, ms }) => {
+        if (!this.replicas.has(r.id) || !r.spot) return;
+        this.stats.oracleThreadMs += ms;
+        this.stats.oracleMaxMs = Math.max(this.stats.oracleMaxMs, ms);
+        r.spot.expected = output;
+        this.db.update("replicas", r.id, { expected_output: output });
+        if (r.spot.resultPending) {
+          r.spot.resultPending = false;
+          this.spotResult(r.workerId!, r);
+          this.dispatch();
+        } else {
+          const job = this.jobs.get(r.spot.jobId);
+          if (job) this.maybeSettle(job);
+        }
+      },
+      (e) => {
+        this.db.log("error", "spot_oracle_failed", { module, error: String(e) });
+        if (!r.spot) return;
+        r.spot.resultPending = false; // karar verilemez: itibar olayı yok, ödenmez
+        r.spot.oracleFailed = true;
+        const job = this.jobs.get(r.spot.jobId);
+        if (job) this.maybeSettle(job);
+      },
+    );
+  }
+
   private spotPassed(r: Replica): boolean {
     return r.state === "RETURNED_OK" && r.spot !== null && r.output === r.spot.expected;
   }
 
   private spotResult(workerId: string, r: Replica): void {
+    if (r.spot!.oracleFailed) return;
+    if (r.state === "RETURNED_OK" && r.spot!.expected === null) {
+      r.spot!.resultPending = true; // kâhin henüz bitirmedi; resolveSpotAsync karar verecek
+      return;
+    }
     if (r.state !== "RETURNED_OK") {
       // WASM hatası yanlış sonuç değildir; itibar olayı üretmez. İş bitmişse defter kesinleşebilir.
       const j = this.jobs.get(r.spot!.jobId);
