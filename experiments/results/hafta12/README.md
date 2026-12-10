@@ -74,6 +74,22 @@ Chromium 156. Telefon sayfayı açamadı (neden belirlenmedi: ağın cihazlar ar
 6. **FAILED işler** yalnızca rastgele f ≥ %30'da: ana matriste 37.800 işte 53, f = %40'ta sabit
    2'li ve uyarlanabilir FIFO'da 600 işte 60 ve 53 (kopya sınırı).
 
+## Ek: WfCommons iş akışları (10–11 Aralık)
+
+Beş gerçek bilimsel iş akışı (Montage, Epigenomics, 1000Genome, Cycles, SRA Search; 240 görev;
+`experiments/workloads/wfcommons-5`), FIFO, hatasız, sabit 2'li ve uyarlanabilir:
+
+| Küme | Gönüllü | Görev / gönüllü | Koşu | Uyarlanabilirin maliyeti, sabit 2'liye göre |
+|---|---|---|---|---|
+| `sim/wfc-sim` (FIFO ve itibar ağırlıklı, 3 hata düzeyi) | 50 | 4,8 | 360 | +%8,7 (hatasız, FIFO) |
+| `sim/wfc-sim-w6` | 6 | 40 | 60 | −%23,8 |
+| `wfc-bulut-6` (bulut, 6 headless Chromium, kâhin ayrı iş parçacığında) | 6 | 40 | 6 | −%24,7 |
+
+Aynı iş akışlarında sonucu gönüllü başına düşen görev sayısı belirliyor: 50 gönüllüde çoğu gönüllü
+≈ 20 doğrulanmış sonuç eşiğine ulaşamıyor, 6 gönüllüde ulaşıyor. Gerçek tarayıcı ile simülatörün
+maliyeti %1 içinde. Süre bulutta karşılaştırılamaz (2 çekirdek 6 tarayıcı ve kâhinle paylaşılıyor;
+uyarlanabilir 36,7 s, sabit 2'li 29,6 s); Mac'te ölçülmeli. 30 işin hepsi tamamlandı, yanlış kabul yok.
+
 ## Yeniden üretmek
 
 ```bash
@@ -83,4 +99,8 @@ node experiments/browser.ts --name h12-tarayici --workers 15 --schedulers fifo,f
 cd sim && python ../experiments/summarize_browser.py ../experiments/data/browser/h12-tarayici
 python -m vcsim.sweep --name h12-tarayici-sim --config tarayici-h12 --schedulers fifo,fastest,reputation \
   --verifiers fixed2,adaptive --faults none,random:0.2 --seeds 1-30
+node experiments/browser.ts --name wfc-bulut-6 --workers 6 --workload experiments/workloads/wfcommons-5 \
+  --schedulers fifo --verifiers fixed2,adaptive --faults none --reps 1-3
+python -m vcsim.sweep --name wfc-sim-w6 --config wfcommons-5-w6 --schedulers fifo --verifiers fixed2,adaptive \
+  --faults none --seeds 1-30
 ```

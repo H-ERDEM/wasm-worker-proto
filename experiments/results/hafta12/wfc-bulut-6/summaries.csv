@@ -1,0 +1,7 @@
+scheduler,verifier,fault_model,f,s,seed,workers,faulty_workers,wall_s,browser,cpus,unit_price,run,jobs,jobs_completed,jobs_failed,tasks,tasks_failed,makespan_ms,job_makespan_mean_ms,cost_per_job,paid_units,task_error_rate,job_error_rate,tasks_with_truth,tasks_wrong,replicas_per_task,replicas_lost,replicas_timed_out,replicas_error,spotchecks,spotchecks_failed
+fifo,adaptive,none,0,1,1,6,0,43.202,Chromium 158.0.8127.88,2,0.001,fifo__adaptive__none__r1,5,5,0,240,0,43187.0,42733.8,0.0736,368,0.0,0.0,240,0,1.533333,0,0,0,35,0
+fifo,adaptive,none,0,1,2,6,0,30.408,Chromium 158.0.8127.88,2,0.001,fifo__adaptive__none__r2,5,5,0,240,0,30401.0,29723.4,0.0682,341,0.0,0.0,240,0,1.420833,0,0,0,29,0
+fifo,adaptive,none,0,1,3,6,0,36.478,Chromium 158.0.8127.88,2,0.001,fifo__adaptive__none__r3,5,5,0,240,0,36413.0,36110.6,0.0752,376,0.0,0.0,240,0,1.566667,0,0,0,44,0
+fifo,fixed2,none,0,1,1,6,0,30.85,Chromium 158.0.8127.88,2,0.001,fifo__fixed2__none__r1,5,5,0,240,0,30697.0,29729.6,0.096,480,0.0,0.0,240,0,2.0,0,0,0,0,0
+fifo,fixed2,none,0,1,2,6,0,30.584,Chromium 158.0.8127.88,2,0.001,fifo__fixed2__none__r2,5,5,0,240,0,30423.0,29487.0,0.096,480,0.0,0.0,240,0,2.0,0,0,0,0,0
+fifo,fixed2,none,0,1,3,6,0,27.746,Chromium 158.0.8127.88,2,0.001,fifo__fixed2__none__r3,5,5,0,240,0,27598.0,26849.0,0.096,480,0.0,0.0,240,0,2.0,0,0,0,0,0

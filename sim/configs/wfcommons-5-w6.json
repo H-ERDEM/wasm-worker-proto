@@ -1,0 +1,13 @@
+{
+  "_comment": "WfCommons iş yükü, 6 worker (bulut tarayıcı koşusunun simülatör karşılığı).",
+  "workload": {
+    "dag_files": [
+      "experiments/workloads/wfcommons-5/dag0-montage.json",
+      "experiments/workloads/wfcommons-5/dag1-epigenomics.json",
+      "experiments/workloads/wfcommons-5/dag2-1000genome.json",
+      "experiments/workloads/wfcommons-5/dag3-cycles.json",
+      "experiments/workloads/wfcommons-5/dag4-srasearch.json"
+    ]
+  },
+  "workers": { "initial": 6 }
+}
