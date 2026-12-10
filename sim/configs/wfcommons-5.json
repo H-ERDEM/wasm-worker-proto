@@ -1,0 +1,12 @@
+{
+  "_comment": "WfCommons gerçek iş akışları (Pegasus: Montage, Epigenomics, 1000Genome, Cycles, SRA Search), experiments/wfcommons_to_dag.py ile çevrildi; dag_files yolları depo köküne göre. Geri kalan default.json ile aynı (50 worker).",
+  "workload": {
+    "dag_files": [
+      "experiments/workloads/wfcommons-5/dag0-montage.json",
+      "experiments/workloads/wfcommons-5/dag1-epigenomics.json",
+      "experiments/workloads/wfcommons-5/dag2-1000genome.json",
+      "experiments/workloads/wfcommons-5/dag3-cycles.json",
+      "experiments/workloads/wfcommons-5/dag4-srasearch.json"
+    ]
+  }
+}

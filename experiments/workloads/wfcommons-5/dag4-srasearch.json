@@ -1,0 +1,266 @@
+{
+ "version": 0,
+ "tasks": [
+  {
+   "id": "bowtie2-build_ID0000001",
+   "module": "sha_chain",
+   "input": {
+    "seed": "srasearch-chameleon-10a-001/bowtie2-build_ID0000001",
+    "iterations": 66696
+   },
+   "deps": []
+  },
+  {
+   "id": "fasterq-dump_ID0000002",
+   "module": "sha_chain",
+   "input": {
+    "seed": "srasearch-chameleon-10a-001/fasterq-dump_ID0000002",
+    "iterations": 5000000
+   },
+   "deps": []
+  },
+  {
+   "id": "bowtie2_ID0000003",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "bowtie2-build_ID0000001.output.hash"
+    },
+    "iterations": 568438
+   },
+   "deps": [
+    "bowtie2-build_ID0000001",
+    "fasterq-dump_ID0000002"
+   ]
+  },
+  {
+   "id": "fasterq-dump_ID0000004",
+   "module": "sha_chain",
+   "input": {
+    "seed": "srasearch-chameleon-10a-001/fasterq-dump_ID0000004",
+    "iterations": 4751030
+   },
+   "deps": []
+  },
+  {
+   "id": "bowtie2_ID0000005",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "bowtie2-build_ID0000001.output.hash"
+    },
+    "iterations": 508788
+   },
+   "deps": [
+    "bowtie2-build_ID0000001",
+    "fasterq-dump_ID0000004"
+   ]
+  },
+  {
+   "id": "fasterq-dump_ID0000006",
+   "module": "sha_chain",
+   "input": {
+    "seed": "srasearch-chameleon-10a-001/fasterq-dump_ID0000006",
+    "iterations": 5000000
+   },
+   "deps": []
+  },
+  {
+   "id": "bowtie2_ID0000007",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "bowtie2-build_ID0000001.output.hash"
+    },
+    "iterations": 601020
+   },
+   "deps": [
+    "bowtie2-build_ID0000001",
+    "fasterq-dump_ID0000006"
+   ]
+  },
+  {
+   "id": "fasterq-dump_ID0000008",
+   "module": "sha_chain",
+   "input": {
+    "seed": "srasearch-chameleon-10a-001/fasterq-dump_ID0000008",
+    "iterations": 4407490
+   },
+   "deps": []
+  },
+  {
+   "id": "bowtie2_ID0000009",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "bowtie2-build_ID0000001.output.hash"
+    },
+    "iterations": 470652
+   },
+   "deps": [
+    "bowtie2-build_ID0000001",
+    "fasterq-dump_ID0000008"
+   ]
+  },
+  {
+   "id": "fasterq-dump_ID0000010",
+   "module": "sha_chain",
+   "input": {
+    "seed": "srasearch-chameleon-10a-001/fasterq-dump_ID0000010",
+    "iterations": 5000000
+   },
+   "deps": []
+  },
+  {
+   "id": "bowtie2_ID0000011",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "bowtie2-build_ID0000001.output.hash"
+    },
+    "iterations": 455144
+   },
+   "deps": [
+    "bowtie2-build_ID0000001",
+    "fasterq-dump_ID0000010"
+   ]
+  },
+  {
+   "id": "fasterq-dump_ID0000012",
+   "module": "sha_chain",
+   "input": {
+    "seed": "srasearch-chameleon-10a-001/fasterq-dump_ID0000012",
+    "iterations": 5000000
+   },
+   "deps": []
+  },
+  {
+   "id": "bowtie2_ID0000013",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "bowtie2-build_ID0000001.output.hash"
+    },
+    "iterations": 499401
+   },
+   "deps": [
+    "bowtie2-build_ID0000001",
+    "fasterq-dump_ID0000012"
+   ]
+  },
+  {
+   "id": "fasterq-dump_ID0000014",
+   "module": "sha_chain",
+   "input": {
+    "seed": "srasearch-chameleon-10a-001/fasterq-dump_ID0000014",
+    "iterations": 4171419
+   },
+   "deps": []
+  },
+  {
+   "id": "bowtie2_ID0000015",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "bowtie2-build_ID0000001.output.hash"
+    },
+    "iterations": 334982
+   },
+   "deps": [
+    "bowtie2-build_ID0000001",
+    "fasterq-dump_ID0000014"
+   ]
+  },
+  {
+   "id": "fasterq-dump_ID0000016",
+   "module": "sha_chain",
+   "input": {
+    "seed": "srasearch-chameleon-10a-001/fasterq-dump_ID0000016",
+    "iterations": 5000000
+   },
+   "deps": []
+  },
+  {
+   "id": "bowtie2_ID0000017",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "bowtie2-build_ID0000001.output.hash"
+    },
+    "iterations": 710409
+   },
+   "deps": [
+    "bowtie2-build_ID0000001",
+    "fasterq-dump_ID0000016"
+   ]
+  },
+  {
+   "id": "fasterq-dump_ID0000018",
+   "module": "sha_chain",
+   "input": {
+    "seed": "srasearch-chameleon-10a-001/fasterq-dump_ID0000018",
+    "iterations": 5000000
+   },
+   "deps": []
+  },
+  {
+   "id": "bowtie2_ID0000019",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "bowtie2-build_ID0000001.output.hash"
+    },
+    "iterations": 681146
+   },
+   "deps": [
+    "bowtie2-build_ID0000001",
+    "fasterq-dump_ID0000018"
+   ]
+  },
+  {
+   "id": "fasterq-dump_ID0000020",
+   "module": "sha_chain",
+   "input": {
+    "seed": "srasearch-chameleon-10a-001/fasterq-dump_ID0000020",
+    "iterations": 5000000
+   },
+   "deps": []
+  },
+  {
+   "id": "bowtie2_ID0000021",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "bowtie2-build_ID0000001.output.hash"
+    },
+    "iterations": 887282
+   },
+   "deps": [
+    "bowtie2-build_ID0000001",
+    "fasterq-dump_ID0000020"
+   ]
+  },
+  {
+   "id": "merge_ID0000022",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "bowtie2_ID0000003.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "bowtie2_ID0000003",
+    "bowtie2_ID0000005",
+    "bowtie2_ID0000007",
+    "bowtie2_ID0000009",
+    "bowtie2_ID0000011",
+    "bowtie2_ID0000013",
+    "bowtie2_ID0000015",
+    "bowtie2_ID0000017",
+    "bowtie2_ID0000019",
+    "bowtie2_ID0000021"
+   ]
+  }
+ ]
+}

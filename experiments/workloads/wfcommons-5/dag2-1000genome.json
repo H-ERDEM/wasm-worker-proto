@@ -1,0 +1,639 @@
+{
+ "version": 0,
+ "tasks": [
+  {
+   "id": "individuals_ID0000001",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000001",
+    "iterations": 562800
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000002",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000002",
+    "iterations": 548678
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000003",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000003",
+    "iterations": 565184
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000004",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000004",
+    "iterations": 547166
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000005",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000005",
+    "iterations": 550294
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000006",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000006",
+    "iterations": 536193
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000007",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000007",
+    "iterations": 541222
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000008",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000008",
+    "iterations": 553970
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000009",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000009",
+    "iterations": 555020
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000010",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000010",
+    "iterations": 538136
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_merge_ID0000011",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_ID0000001.output.hash"
+    },
+    "iterations": 401163
+   },
+   "deps": [
+    "individuals_ID0000001",
+    "individuals_ID0000002",
+    "individuals_ID0000003",
+    "individuals_ID0000004",
+    "individuals_ID0000005",
+    "individuals_ID0000006",
+    "individuals_ID0000007",
+    "individuals_ID0000008",
+    "individuals_ID0000009",
+    "individuals_ID0000010"
+   ]
+  },
+  {
+   "id": "sifting_ID0000012",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/sifting_ID0000012",
+    "iterations": 3244
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000013",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000013",
+    "iterations": 537590
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000014",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000014",
+    "iterations": 564428
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000015",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000015",
+    "iterations": 553108
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000016",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000016",
+    "iterations": 556164
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000017",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000017",
+    "iterations": 538744
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000018",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000018",
+    "iterations": 540488
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000019",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000019",
+    "iterations": 534860
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000020",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000020",
+    "iterations": 547334
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000021",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000021",
+    "iterations": 580986
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_ID0000022",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/individuals_ID0000022",
+    "iterations": 563188
+   },
+   "deps": []
+  },
+  {
+   "id": "individuals_merge_ID0000023",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_ID0000013.output.hash"
+    },
+    "iterations": 395504
+   },
+   "deps": [
+    "individuals_ID0000013",
+    "individuals_ID0000014",
+    "individuals_ID0000015",
+    "individuals_ID0000016",
+    "individuals_ID0000017",
+    "individuals_ID0000018",
+    "individuals_ID0000019",
+    "individuals_ID0000020",
+    "individuals_ID0000021",
+    "individuals_ID0000022"
+   ]
+  },
+  {
+   "id": "sifting_ID0000024",
+   "module": "sha_chain",
+   "input": {
+    "seed": "1000genome-chameleon-2ch-100k-001/sifting_ID0000024",
+    "iterations": 3612
+   },
+   "deps": []
+  },
+  {
+   "id": "mutation_overlap_ID0000025",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 52237
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "frequency_ID0000026",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 1170488
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000027",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 41548
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "frequency_ID0000028",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 1118481
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000029",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 306768
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "frequency_ID0000030",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 1156796
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000031",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 51261
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "frequency_ID0000032",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 1176441
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000033",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 82152
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "frequency_ID0000034",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 1149078
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000035",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 54159
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "frequency_ID0000036",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 1139922
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000037",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 113390
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "frequency_ID0000038",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000011.output.hash"
+    },
+    "iterations": 1176126
+   },
+   "deps": [
+    "individuals_merge_ID0000011",
+    "sifting_ID0000012"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000039",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 51471
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "frequency_ID0000040",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 1063188
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000041",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 27080
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "frequency_ID0000042",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 1142169
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000043",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 356580
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "frequency_ID0000044",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 1172714
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000045",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 45266
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "frequency_ID0000046",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 1145812
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000047",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 55461
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "frequency_ID0000048",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 1152606
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000049",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 39658
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "frequency_ID0000050",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 1041537
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "mutation_overlap_ID0000051",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 56080
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  },
+  {
+   "id": "frequency_ID0000052",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "individuals_merge_ID0000023.output.hash"
+    },
+    "iterations": 1141056
+   },
+   "deps": [
+    "individuals_merge_ID0000023",
+    "sifting_ID0000024"
+   ]
+  }
+ ]
+}

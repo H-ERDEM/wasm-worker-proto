@@ -1,0 +1,52 @@
+{
+ "rate": 10500,
+ "min": 2000,
+ "max": 5000000,
+ "dags": [
+  {
+   "file": "dag0-montage.json",
+   "source": "montage-chameleon-2mass-005d-001.json",
+   "application": "montage",
+   "tasks": 58,
+   "recordedRuntimeSec": 221.7,
+   "clamped": 22,
+   "edges": 114
+  },
+  {
+   "file": "dag1-epigenomics.json",
+   "source": "epigenomics-chameleon-hep-1seq-100k-001.json",
+   "application": "epigenomics",
+   "tasks": 41,
+   "recordedRuntimeSec": 539.3,
+   "clamped": 1,
+   "edges": 48
+  },
+  {
+   "file": "dag2-1000genome.json",
+   "source": "1000genome-chameleon-2ch-100k-001.json",
+   "application": "1000genome",
+   "tasks": 52,
+   "recordedRuntimeSec": 2771.3,
+   "clamped": 0,
+   "edges": 76
+  },
+  {
+   "file": "dag3-cycles.json",
+   "source": "cycles-chameleon-1l-1c-9p-001.json",
+   "application": "cycles",
+   "tasks": 67,
+   "recordedRuntimeSec": 862.7,
+   "clamped": 18,
+   "edges": 97
+  },
+  {
+   "file": "dag4-srasearch.json",
+   "source": "srasearch-chameleon-10a-001.json",
+   "application": "srasearch",
+   "tasks": 22,
+   "recordedRuntimeSec": 6996.8,
+   "clamped": 8,
+   "edges": 30
+  }
+ ]
+}
