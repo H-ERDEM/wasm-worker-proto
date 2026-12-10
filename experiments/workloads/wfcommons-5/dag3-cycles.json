@@ -1,0 +1,858 @@
+{
+ "version": 0,
+ "tasks": [
+  {
+   "id": "baseline_cycles_ID0000001",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000001",
+    "iterations": 127680
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000002",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000001.output.hash"
+    },
+    "iterations": 15719
+   },
+   "deps": [
+    "baseline_cycles_ID0000001"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000003",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000001.output.hash"
+    },
+    "iterations": 16359
+   },
+   "deps": [
+    "baseline_cycles_ID0000001"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000004",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000002.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000002",
+    "fertilizer_increase_cycles_ID0000003"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000005",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000005",
+    "iterations": 97377
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000006",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000005.output.hash"
+    },
+    "iterations": 235168
+   },
+   "deps": [
+    "baseline_cycles_ID0000005"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000007",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000005.output.hash"
+    },
+    "iterations": 237090
+   },
+   "deps": [
+    "baseline_cycles_ID0000005"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000008",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000006.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000006",
+    "fertilizer_increase_cycles_ID0000007"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000009",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000009",
+    "iterations": 104800
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000010",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000009.output.hash"
+    },
+    "iterations": 221350
+   },
+   "deps": [
+    "baseline_cycles_ID0000009"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000011",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000009.output.hash"
+    },
+    "iterations": 224700
+   },
+   "deps": [
+    "baseline_cycles_ID0000009"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000012",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000010.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000010",
+    "fertilizer_increase_cycles_ID0000011"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000013",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000013",
+    "iterations": 124394
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000014",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000013.output.hash"
+    },
+    "iterations": 235441
+   },
+   "deps": [
+    "baseline_cycles_ID0000013"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000015",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000013.output.hash"
+    },
+    "iterations": 242434
+   },
+   "deps": [
+    "baseline_cycles_ID0000013"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000016",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000014.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000014",
+    "fertilizer_increase_cycles_ID0000015"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000017",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000017",
+    "iterations": 121170
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000018",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000017.output.hash"
+    },
+    "iterations": 236282
+   },
+   "deps": [
+    "baseline_cycles_ID0000017"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000019",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000017.output.hash"
+    },
+    "iterations": 245458
+   },
+   "deps": [
+    "baseline_cycles_ID0000017"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000020",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000018.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000018",
+    "fertilizer_increase_cycles_ID0000019"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000021",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000021",
+    "iterations": 157710
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000022",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000021.output.hash"
+    },
+    "iterations": 133665
+   },
+   "deps": [
+    "baseline_cycles_ID0000021"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000023",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000021.output.hash"
+    },
+    "iterations": 132184
+   },
+   "deps": [
+    "baseline_cycles_ID0000021"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000024",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000022.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000022",
+    "fertilizer_increase_cycles_ID0000023"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000025",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000025",
+    "iterations": 96684
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000026",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000025.output.hash"
+    },
+    "iterations": 214526
+   },
+   "deps": [
+    "baseline_cycles_ID0000025"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000027",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000025.output.hash"
+    },
+    "iterations": 222842
+   },
+   "deps": [
+    "baseline_cycles_ID0000025"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000028",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000026.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000026",
+    "fertilizer_increase_cycles_ID0000027"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000029",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000029",
+    "iterations": 115542
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000030",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000029.output.hash"
+    },
+    "iterations": 250110
+   },
+   "deps": [
+    "baseline_cycles_ID0000029"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000031",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000029.output.hash"
+    },
+    "iterations": 241258
+   },
+   "deps": [
+    "baseline_cycles_ID0000029"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000032",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000030.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000030",
+    "fertilizer_increase_cycles_ID0000031"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000033",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000033",
+    "iterations": 111016
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000034",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000033.output.hash"
+    },
+    "iterations": 114597
+   },
+   "deps": [
+    "baseline_cycles_ID0000033"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000035",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000033.output.hash"
+    },
+    "iterations": 112329
+   },
+   "deps": [
+    "baseline_cycles_ID0000033"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000036",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000034.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000034",
+    "fertilizer_increase_cycles_ID0000035"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000037",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000037",
+    "iterations": 130935
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000038",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000037.output.hash"
+    },
+    "iterations": 255098
+   },
+   "deps": [
+    "baseline_cycles_ID0000037"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000039",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000037.output.hash"
+    },
+    "iterations": 253155
+   },
+   "deps": [
+    "baseline_cycles_ID0000037"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000040",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000038.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000038",
+    "fertilizer_increase_cycles_ID0000039"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000041",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000041",
+    "iterations": 132920
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000042",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000041.output.hash"
+    },
+    "iterations": 124120
+   },
+   "deps": [
+    "baseline_cycles_ID0000041"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000043",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000041.output.hash"
+    },
+    "iterations": 135670
+   },
+   "deps": [
+    "baseline_cycles_ID0000041"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000044",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000042.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000042",
+    "fertilizer_increase_cycles_ID0000043"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000045",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000045",
+    "iterations": 145110
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000046",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000045.output.hash"
+    },
+    "iterations": 130378
+   },
+   "deps": [
+    "baseline_cycles_ID0000045"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000047",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000045.output.hash"
+    },
+    "iterations": 128804
+   },
+   "deps": [
+    "baseline_cycles_ID0000045"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000048",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000046.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000046",
+    "fertilizer_increase_cycles_ID0000047"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000049",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000049",
+    "iterations": 133434
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000050",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000049.output.hash"
+    },
+    "iterations": 48279
+   },
+   "deps": [
+    "baseline_cycles_ID0000049"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000051",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000049.output.hash"
+    },
+    "iterations": 85334
+   },
+   "deps": [
+    "baseline_cycles_ID0000049"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000052",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000050.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000050",
+    "fertilizer_increase_cycles_ID0000051"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000053",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000053",
+    "iterations": 122672
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000054",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000053.output.hash"
+    },
+    "iterations": 243422
+   },
+   "deps": [
+    "baseline_cycles_ID0000053"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000055",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000053.output.hash"
+    },
+    "iterations": 256494
+   },
+   "deps": [
+    "baseline_cycles_ID0000053"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000056",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000054.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000054",
+    "fertilizer_increase_cycles_ID0000055"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000057",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000057",
+    "iterations": 113390
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000058",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000057.output.hash"
+    },
+    "iterations": 215680
+   },
+   "deps": [
+    "baseline_cycles_ID0000057"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000059",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000057.output.hash"
+    },
+    "iterations": 217528
+   },
+   "deps": [
+    "baseline_cycles_ID0000057"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000060",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000058.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000058",
+    "fertilizer_increase_cycles_ID0000059"
+   ]
+  },
+  {
+   "id": "baseline_cycles_ID0000061",
+   "module": "sha_chain",
+   "input": {
+    "seed": "cycles-chameleon-1l-1c-9p-001/baseline_cycles_ID0000061",
+    "iterations": 156765
+   },
+   "deps": []
+  },
+  {
+   "id": "cycles_ID0000062",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000061.output.hash"
+    },
+    "iterations": 142306
+   },
+   "deps": [
+    "baseline_cycles_ID0000061"
+   ]
+  },
+  {
+   "id": "fertilizer_increase_cycles_ID0000063",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "baseline_cycles_ID0000061.output.hash"
+    },
+    "iterations": 159064
+   },
+   "deps": [
+    "baseline_cycles_ID0000061"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_parser_ID0000064",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000062.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000062",
+    "fertilizer_increase_cycles_ID0000063"
+   ]
+  },
+  {
+   "id": "cycles_output_summary_ID0000065",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_ID0000002.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_ID0000002",
+    "cycles_ID0000006",
+    "cycles_ID0000010",
+    "cycles_ID0000014",
+    "cycles_ID0000018",
+    "cycles_ID0000022",
+    "cycles_ID0000026",
+    "cycles_ID0000030",
+    "cycles_ID0000034",
+    "cycles_ID0000038",
+    "cycles_ID0000042",
+    "cycles_ID0000046",
+    "cycles_ID0000050",
+    "cycles_ID0000054",
+    "cycles_ID0000058",
+    "cycles_ID0000062"
+   ]
+  },
+  {
+   "id": "cycles_fertilizer_increase_output_summary_ID0000066",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_fertilizer_increase_output_parser_ID0000004.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "cycles_fertilizer_increase_output_parser_ID0000004",
+    "cycles_fertilizer_increase_output_parser_ID0000008",
+    "cycles_fertilizer_increase_output_parser_ID0000012",
+    "cycles_fertilizer_increase_output_parser_ID0000016",
+    "cycles_fertilizer_increase_output_parser_ID0000020",
+    "cycles_fertilizer_increase_output_parser_ID0000024",
+    "cycles_fertilizer_increase_output_parser_ID0000028",
+    "cycles_fertilizer_increase_output_parser_ID0000032",
+    "cycles_fertilizer_increase_output_parser_ID0000036",
+    "cycles_fertilizer_increase_output_parser_ID0000040",
+    "cycles_fertilizer_increase_output_parser_ID0000044",
+    "cycles_fertilizer_increase_output_parser_ID0000048",
+    "cycles_fertilizer_increase_output_parser_ID0000052",
+    "cycles_fertilizer_increase_output_parser_ID0000056",
+    "cycles_fertilizer_increase_output_parser_ID0000060",
+    "cycles_fertilizer_increase_output_parser_ID0000064"
+   ]
+  },
+  {
+   "id": "cycles_plots_ID0000067",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "cycles_output_summary_ID0000065.output.hash"
+    },
+    "iterations": 1329184
+   },
+   "deps": [
+    "cycles_output_summary_ID0000065"
+   ]
+  }
+ ]
+}

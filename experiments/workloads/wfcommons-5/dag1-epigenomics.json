@@ -1,0 +1,542 @@
+{
+ "version": 0,
+ "tasks": [
+  {
+   "id": "chr21_chr21_ID0000001",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mapMerge_mapMerge_HEP2_MSP1_Digests_ID0000021.output.hash"
+    },
+    "iterations": 29127
+   },
+   "deps": [
+    "mapMerge_mapMerge_HEP2_MSP1_Digests_ID0000021"
+   ]
+  },
+  {
+   "id": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_1_ID000",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_1_I.output.hash"
+    },
+    "iterations": 5702
+   },
+   "deps": [
+    "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_1_I"
+   ]
+  },
+  {
+   "id": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_2_ID000",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_2_I.output.hash"
+    },
+    "iterations": 5722
+   },
+   "deps": [
+    "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_2_I"
+   ]
+  },
+  {
+   "id": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_3_ID000",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_3_I.output.hash"
+    },
+    "iterations": 7214
+   },
+   "deps": [
+    "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_3_I"
+   ]
+  },
+  {
+   "id": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_4_ID000",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_4_I.output.hash"
+    },
+    "iterations": 6520
+   },
+   "deps": [
+    "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_4_I"
+   ]
+  },
+  {
+   "id": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_5_ID000",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_5_I.output.hash"
+    },
+    "iterations": 6426
+   },
+   "deps": [
+    "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_5_I"
+   ]
+  },
+  {
+   "id": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_6_ID000",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_6_I.output.hash"
+    },
+    "iterations": 5649
+   },
+   "deps": [
+    "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_6_I"
+   ]
+  },
+  {
+   "id": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_7_ID000",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_7_I.output.hash"
+    },
+    "iterations": 5576
+   },
+   "deps": [
+    "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_7_I"
+   ]
+  },
+  {
+   "id": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_8_ID000",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_8_I.output.hash"
+    },
+    "iterations": 8830
+   },
+   "deps": [
+    "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_8_I"
+   ]
+  },
+  {
+   "id": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_9_ID000",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_9_I.output.hash"
+    },
+    "iterations": 2488
+   },
+   "deps": [
+    "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_9_I"
+   ]
+  },
+  {
+   "id": "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0",
+   "module": "sha_chain",
+   "input": {
+    "seed": "epigenomics-chameleon-hep-1seq-100k-001/fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0000011",
+    "iterations": 14122
+   },
+   "deps": []
+  },
+  {
+   "id": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0.output.hash"
+    },
+    "iterations": 7255
+   },
+   "deps": [
+    "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0"
+   ]
+  },
+  {
+   "id": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_2",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0.output.hash"
+    },
+    "iterations": 7224
+   },
+   "deps": [
+    "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0"
+   ]
+  },
+  {
+   "id": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_3",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0.output.hash"
+    },
+    "iterations": 7371
+   },
+   "deps": [
+    "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0"
+   ]
+  },
+  {
+   "id": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_4",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0.output.hash"
+    },
+    "iterations": 7266
+   },
+   "deps": [
+    "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0"
+   ]
+  },
+  {
+   "id": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_5",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0.output.hash"
+    },
+    "iterations": 7234
+   },
+   "deps": [
+    "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0"
+   ]
+  },
+  {
+   "id": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_6",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0.output.hash"
+    },
+    "iterations": 7255
+   },
+   "deps": [
+    "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0"
+   ]
+  },
+  {
+   "id": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_7",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0.output.hash"
+    },
+    "iterations": 7255
+   },
+   "deps": [
+    "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0"
+   ]
+  },
+  {
+   "id": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_8",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0.output.hash"
+    },
+    "iterations": 11928
+   },
+   "deps": [
+    "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0"
+   ]
+  },
+  {
+   "id": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_9",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0.output.hash"
+    },
+    "iterations": 5397
+   },
+   "deps": [
+    "fastqSplit_fastqSplit_HEP2_MSP1_Digests_s_1_sequence_ID0"
+   ]
+  },
+  {
+   "id": "mapMerge_mapMerge_HEP2_MSP1_Digests_ID0000021",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mapMerge_mapMerge_HEP2_MSP1_Digests_s_1_sequence_ID00000.output.hash"
+    },
+    "iterations": 33621
+   },
+   "deps": [
+    "mapMerge_mapMerge_HEP2_MSP1_Digests_s_1_sequence_ID00000"
+   ]
+  },
+  {
+   "id": "mapMerge_mapMerge_HEP2_MSP1_Digests_s_1_sequence_ID00000",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "map_map_HEP2_MSP1_Digests_s_1_sequence_1_ID0000023.output.hash"
+    },
+    "iterations": 59188
+   },
+   "deps": [
+    "map_map_HEP2_MSP1_Digests_s_1_sequence_1_ID0000023",
+    "map_map_HEP2_MSP1_Digests_s_1_sequence_2_ID0000024",
+    "map_map_HEP2_MSP1_Digests_s_1_sequence_3_ID0000025",
+    "map_map_HEP2_MSP1_Digests_s_1_sequence_4_ID0000026",
+    "map_map_HEP2_MSP1_Digests_s_1_sequence_5_ID0000027",
+    "map_map_HEP2_MSP1_Digests_s_1_sequence_6_ID0000028",
+    "map_map_HEP2_MSP1_Digests_s_1_sequence_7_ID0000029",
+    "map_map_HEP2_MSP1_Digests_s_1_sequence_8_ID0000030",
+    "map_map_HEP2_MSP1_Digests_s_1_sequence_9_ID0000031"
+   ]
+  },
+  {
+   "id": "map_map_HEP2_MSP1_Digests_s_1_sequence_1_ID0000023",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_1_ID000.output.hash"
+    },
+    "iterations": 627039
+   },
+   "deps": [
+    "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_1_ID000"
+   ]
+  },
+  {
+   "id": "map_map_HEP2_MSP1_Digests_s_1_sequence_2_ID0000024",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_2_ID000.output.hash"
+    },
+    "iterations": 535154
+   },
+   "deps": [
+    "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_2_ID000"
+   ]
+  },
+  {
+   "id": "map_map_HEP2_MSP1_Digests_s_1_sequence_3_ID0000025",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_3_ID000.output.hash"
+    },
+    "iterations": 575558
+   },
+   "deps": [
+    "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_3_ID000"
+   ]
+  },
+  {
+   "id": "map_map_HEP2_MSP1_Digests_s_1_sequence_4_ID0000026",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_4_ID000.output.hash"
+    },
+    "iterations": 611310
+   },
+   "deps": [
+    "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_4_ID000"
+   ]
+  },
+  {
+   "id": "map_map_HEP2_MSP1_Digests_s_1_sequence_5_ID0000027",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_5_ID000.output.hash"
+    },
+    "iterations": 603634
+   },
+   "deps": [
+    "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_5_ID000"
+   ]
+  },
+  {
+   "id": "map_map_HEP2_MSP1_Digests_s_1_sequence_6_ID0000028",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_6_ID000.output.hash"
+    },
+    "iterations": 598804
+   },
+   "deps": [
+    "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_6_ID000"
+   ]
+  },
+  {
+   "id": "map_map_HEP2_MSP1_Digests_s_1_sequence_7_ID0000029",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_7_ID000.output.hash"
+    },
+    "iterations": 589648
+   },
+   "deps": [
+    "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_7_ID000"
+   ]
+  },
+  {
+   "id": "map_map_HEP2_MSP1_Digests_s_1_sequence_8_ID0000030",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_8_ID000.output.hash"
+    },
+    "iterations": 548846
+   },
+   "deps": [
+    "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_8_ID000"
+   ]
+  },
+  {
+   "id": "map_map_HEP2_MSP1_Digests_s_1_sequence_9_ID0000031",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_9_ID000.output.hash"
+    },
+    "iterations": 356622
+   },
+   "deps": [
+    "fast2bfq_fast2bfq_HEP2_MSP1_Digests_s_1_sequence_9_ID000"
+   ]
+  },
+  {
+   "id": "pileup_pileup_ID0000032",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "chr21_chr21_ID0000001.output.hash"
+    },
+    "iterations": 320460
+   },
+   "deps": [
+    "chr21_chr21_ID0000001"
+   ]
+  },
+  {
+   "id": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_1_I",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen.output.hash"
+    },
+    "iterations": 4116
+   },
+   "deps": [
+    "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen"
+   ]
+  },
+  {
+   "id": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_2_I",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_2.output.hash"
+    },
+    "iterations": 5408
+   },
+   "deps": [
+    "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_2"
+   ]
+  },
+  {
+   "id": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_3_I",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_3.output.hash"
+    },
+    "iterations": 3202
+   },
+   "deps": [
+    "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_3"
+   ]
+  },
+  {
+   "id": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_4_I",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_4.output.hash"
+    },
+    "iterations": 6741
+   },
+   "deps": [
+    "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_4"
+   ]
+  },
+  {
+   "id": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_5_I",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_5.output.hash"
+    },
+    "iterations": 2909
+   },
+   "deps": [
+    "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_5"
+   ]
+  },
+  {
+   "id": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_6_I",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_6.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_6"
+   ]
+  },
+  {
+   "id": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_7_I",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_7.output.hash"
+    },
+    "iterations": 4924
+   },
+   "deps": [
+    "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_7"
+   ]
+  },
+  {
+   "id": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_8_I",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_8.output.hash"
+    },
+    "iterations": 6279
+   },
+   "deps": [
+    "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_8"
+   ]
+  },
+  {
+   "id": "sol2sanger_sol2sanger_HEP2_MSP1_Digests_s_1_sequence_9_I",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_9.output.hash"
+    },
+    "iterations": 2100
+   },
+   "deps": [
+    "filterContams_filterContams_HEP2_MSP1_Digests_s_1_sequen_9"
+   ]
+  }
+ ]
+}

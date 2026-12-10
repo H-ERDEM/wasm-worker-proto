@@ -1,0 +1,779 @@
+{
+ "version": 0,
+ "tasks": [
+  {
+   "id": "mProject_ID0000001",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000001",
+    "iterations": 175476
+   },
+   "deps": []
+  },
+  {
+   "id": "mProject_ID0000002",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000002",
+    "iterations": 188118
+   },
+   "deps": []
+  },
+  {
+   "id": "mProject_ID0000003",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000003",
+    "iterations": 175718
+   },
+   "deps": []
+  },
+  {
+   "id": "mProject_ID0000004",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000004",
+    "iterations": 187310
+   },
+   "deps": []
+  },
+  {
+   "id": "mDiffFit_ID0000005",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000001.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000001",
+    "mProject_ID0000002"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000006",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000001.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000001",
+    "mProject_ID0000003"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000007",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000001.output.hash"
+    },
+    "iterations": 4022
+   },
+   "deps": [
+    "mProject_ID0000001",
+    "mProject_ID0000004"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000008",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000002.output.hash"
+    },
+    "iterations": 8589
+   },
+   "deps": [
+    "mProject_ID0000002",
+    "mProject_ID0000003"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000009",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000002.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000002",
+    "mProject_ID0000004"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000010",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000003.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000003",
+    "mProject_ID0000004"
+   ]
+  },
+  {
+   "id": "mConcatFit_ID0000011",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mDiffFit_ID0000005.output.hash"
+    },
+    "iterations": 2048
+   },
+   "deps": [
+    "mDiffFit_ID0000005",
+    "mDiffFit_ID0000006",
+    "mDiffFit_ID0000007",
+    "mDiffFit_ID0000008",
+    "mDiffFit_ID0000009",
+    "mDiffFit_ID0000010"
+   ]
+  },
+  {
+   "id": "mBgModel_ID0000012",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mConcatFit_ID0000011.output.hash"
+    },
+    "iterations": 7665
+   },
+   "deps": [
+    "mConcatFit_ID0000011"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000013",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000012.output.hash"
+    },
+    "iterations": 6762
+   },
+   "deps": [
+    "mBgModel_ID0000012",
+    "mProject_ID0000001"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000014",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000012.output.hash"
+    },
+    "iterations": 3958
+   },
+   "deps": [
+    "mBgModel_ID0000012",
+    "mProject_ID0000002"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000015",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000012.output.hash"
+    },
+    "iterations": 3412
+   },
+   "deps": [
+    "mBgModel_ID0000012",
+    "mProject_ID0000003"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000016",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000012.output.hash"
+    },
+    "iterations": 3581
+   },
+   "deps": [
+    "mBgModel_ID0000012",
+    "mProject_ID0000004"
+   ]
+  },
+  {
+   "id": "mImgtbl_ID0000017",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBackground_ID0000013.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mBackground_ID0000013",
+    "mBackground_ID0000014",
+    "mBackground_ID0000015",
+    "mBackground_ID0000016"
+   ]
+  },
+  {
+   "id": "mAdd_ID0000018",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBackground_ID0000013.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mBackground_ID0000013",
+    "mBackground_ID0000014",
+    "mBackground_ID0000015",
+    "mBackground_ID0000016",
+    "mImgtbl_ID0000017"
+   ]
+  },
+  {
+   "id": "mViewer_ID0000019",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mAdd_ID0000018.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mAdd_ID0000018"
+   ]
+  },
+  {
+   "id": "mProject_ID0000020",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000020",
+    "iterations": 174772
+   },
+   "deps": []
+  },
+  {
+   "id": "mProject_ID0000021",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000021",
+    "iterations": 195352
+   },
+   "deps": []
+  },
+  {
+   "id": "mProject_ID0000022",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000022",
+    "iterations": 173387
+   },
+   "deps": []
+  },
+  {
+   "id": "mProject_ID0000023",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000023",
+    "iterations": 188748
+   },
+   "deps": []
+  },
+  {
+   "id": "mDiffFit_ID0000024",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000020.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000020",
+    "mProject_ID0000021"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000025",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000020.output.hash"
+    },
+    "iterations": 5796
+   },
+   "deps": [
+    "mProject_ID0000020",
+    "mProject_ID0000022"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000026",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000020.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000020",
+    "mProject_ID0000023"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000027",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000021.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000021",
+    "mProject_ID0000022"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000028",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000021.output.hash"
+    },
+    "iterations": 8998
+   },
+   "deps": [
+    "mProject_ID0000021",
+    "mProject_ID0000023"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000029",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000022.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000022",
+    "mProject_ID0000023"
+   ]
+  },
+  {
+   "id": "mConcatFit_ID0000030",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mDiffFit_ID0000024.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mDiffFit_ID0000024",
+    "mDiffFit_ID0000025",
+    "mDiffFit_ID0000026",
+    "mDiffFit_ID0000027",
+    "mDiffFit_ID0000028",
+    "mDiffFit_ID0000029"
+   ]
+  },
+  {
+   "id": "mBgModel_ID0000031",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mConcatFit_ID0000030.output.hash"
+    },
+    "iterations": 8736
+   },
+   "deps": [
+    "mConcatFit_ID0000030"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000032",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000031.output.hash"
+    },
+    "iterations": 3759
+   },
+   "deps": [
+    "mBgModel_ID0000031",
+    "mProject_ID0000020"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000033",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000031.output.hash"
+    },
+    "iterations": 3098
+   },
+   "deps": [
+    "mBgModel_ID0000031",
+    "mProject_ID0000021"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000034",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000031.output.hash"
+    },
+    "iterations": 3024
+   },
+   "deps": [
+    "mBgModel_ID0000031",
+    "mProject_ID0000022"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000035",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000031.output.hash"
+    },
+    "iterations": 3140
+   },
+   "deps": [
+    "mBgModel_ID0000031",
+    "mProject_ID0000023"
+   ]
+  },
+  {
+   "id": "mImgtbl_ID0000036",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBackground_ID0000032.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mBackground_ID0000032",
+    "mBackground_ID0000033",
+    "mBackground_ID0000034",
+    "mBackground_ID0000035"
+   ]
+  },
+  {
+   "id": "mAdd_ID0000037",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBackground_ID0000032.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mBackground_ID0000032",
+    "mBackground_ID0000033",
+    "mBackground_ID0000034",
+    "mBackground_ID0000035",
+    "mImgtbl_ID0000036"
+   ]
+  },
+  {
+   "id": "mViewer_ID0000038",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mAdd_ID0000037.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mAdd_ID0000037"
+   ]
+  },
+  {
+   "id": "mProject_ID0000039",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000039",
+    "iterations": 161112
+   },
+   "deps": []
+  },
+  {
+   "id": "mProject_ID0000040",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000040",
+    "iterations": 196812
+   },
+   "deps": []
+  },
+  {
+   "id": "mProject_ID0000041",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000041",
+    "iterations": 164997
+   },
+   "deps": []
+  },
+  {
+   "id": "mProject_ID0000042",
+   "module": "sha_chain",
+   "input": {
+    "seed": "montage-chameleon-2mass-005d-001/mProject_ID0000042",
+    "iterations": 197757
+   },
+   "deps": []
+  },
+  {
+   "id": "mDiffFit_ID0000043",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000039.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000039",
+    "mProject_ID0000040"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000044",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000039.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000039",
+    "mProject_ID0000041"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000045",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000039.output.hash"
+    },
+    "iterations": 5124
+   },
+   "deps": [
+    "mProject_ID0000039",
+    "mProject_ID0000042"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000046",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000040.output.hash"
+    },
+    "iterations": 4966
+   },
+   "deps": [
+    "mProject_ID0000040",
+    "mProject_ID0000041"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000047",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000040.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000040",
+    "mProject_ID0000042"
+   ]
+  },
+  {
+   "id": "mDiffFit_ID0000048",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mProject_ID0000041.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mProject_ID0000041",
+    "mProject_ID0000042"
+   ]
+  },
+  {
+   "id": "mConcatFit_ID0000049",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mDiffFit_ID0000043.output.hash"
+    },
+    "iterations": 2026
+   },
+   "deps": [
+    "mDiffFit_ID0000043",
+    "mDiffFit_ID0000044",
+    "mDiffFit_ID0000045",
+    "mDiffFit_ID0000046",
+    "mDiffFit_ID0000047",
+    "mDiffFit_ID0000048"
+   ]
+  },
+  {
+   "id": "mBgModel_ID0000050",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mConcatFit_ID0000049.output.hash"
+    },
+    "iterations": 8400
+   },
+   "deps": [
+    "mConcatFit_ID0000049"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000051",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000050.output.hash"
+    },
+    "iterations": 5523
+   },
+   "deps": [
+    "mBgModel_ID0000050",
+    "mProject_ID0000039"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000052",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000050.output.hash"
+    },
+    "iterations": 2698
+   },
+   "deps": [
+    "mBgModel_ID0000050",
+    "mProject_ID0000040"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000053",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000050.output.hash"
+    },
+    "iterations": 5638
+   },
+   "deps": [
+    "mBgModel_ID0000050",
+    "mProject_ID0000041"
+   ]
+  },
+  {
+   "id": "mBackground_ID0000054",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBgModel_ID0000050.output.hash"
+    },
+    "iterations": 5418
+   },
+   "deps": [
+    "mBgModel_ID0000050",
+    "mProject_ID0000042"
+   ]
+  },
+  {
+   "id": "mImgtbl_ID0000055",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBackground_ID0000051.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mBackground_ID0000051",
+    "mBackground_ID0000052",
+    "mBackground_ID0000053",
+    "mBackground_ID0000054"
+   ]
+  },
+  {
+   "id": "mAdd_ID0000056",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mBackground_ID0000051.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mBackground_ID0000051",
+    "mBackground_ID0000052",
+    "mBackground_ID0000053",
+    "mBackground_ID0000054",
+    "mImgtbl_ID0000055"
+   ]
+  },
+  {
+   "id": "mViewer_ID0000057",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mAdd_ID0000056.output.hash"
+    },
+    "iterations": 2000
+   },
+   "deps": [
+    "mAdd_ID0000056"
+   ]
+  },
+  {
+   "id": "mViewer_ID0000058",
+   "module": "sha_chain",
+   "input": {
+    "seed": {
+     "$ref": "mAdd_ID0000018.output.hash"
+    },
+    "iterations": 2006
+   },
+   "deps": [
+    "mAdd_ID0000018",
+    "mAdd_ID0000037",
+    "mAdd_ID0000056"
+   ]
+  }
+ ]
+}
