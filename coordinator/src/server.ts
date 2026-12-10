@@ -21,8 +21,9 @@ export interface ServerOptions {
   /** Sınama işi kâhini; varsayılan: pkg/ derlenmişse Node'da WASM, değilse saf JS. */
   oracle?: Oracle;
   /**
-   * "main" (varsayılan): sınama işinin beklenen çıktısı ana iş parçacığında, gönderimden önce.
-   * "thread": ayrı iş parçacığında; sınama işi beklemeden gönderilir. Ortam değişkeni ORACLE_MODE.
+   * "thread" (varsayılan): sınama işinin beklenen çıktısı ayrı iş parçacığında; sınama işi beklemeden
+   * gönderilir. "main": ana iş parçacığında, gönderimden önce (Hafta 12'deki davranış; dağıtımı
+   * bekletir). Ortam değişkeni ORACLE_MODE. `oracle` verilirse (testler) "main" kullanılır.
    */
   oracleMode?: "main" | "thread";
   /** [0, 1) rastgele sayı üreteci (testler için). */
@@ -40,7 +41,7 @@ export interface ServerOptions {
 
 export async function createServer(opts: ServerOptions = {}) {
   const db = new Db(opts.dbPath ?? ":memory:");
-  const oracleMode = opts.oracleMode ?? (process.env.ORACLE_MODE === "thread" ? "thread" : "main");
+  const oracleMode = opts.oracleMode ?? (opts.oracle || process.env.ORACLE_MODE === "main" ? "main" : "thread");
   const asyncOracle = oracleMode === "thread" ? await loadThreadOracle() : undefined;
   const coord = new Coordinator(loadConfig(opts.config), db, {
     asyncOracle,

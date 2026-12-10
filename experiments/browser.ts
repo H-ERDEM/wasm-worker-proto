@@ -19,7 +19,7 @@
  *
  * Seçenekler: --chromium <yol> (ya da CHROMIUM_PATH), --cpu high|medium, --timeout-min 20,
  * --impl wasm|js, --resume (biten koşuları atla), --dry-run (yalnızca planı yaz),
- * --oracle main|thread (sınama işi kâhini ana iş parçacığında ya da ayrı; ek ölçüm, varsayılan main).
+ * --oracle thread|main (sınama işi kâhini ayrı iş parçacığında, varsayılan; main = Hafta 12 davranışı).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus, networkInterfaces, totalmem } from "node:os";
@@ -51,7 +51,7 @@ const workloadDir = resolve(ROOT, flag("--workload", "experiments/workloads/tara
 const outDir = resolve(ROOT, flag("--out", `experiments/data/browser/${name}`)!);
 const cpu = flag("--cpu", "high")!;
 const impl = flag("--impl", "wasm")!;
-const oracleMode = flag("--oracle", "main") as "main" | "thread";
+const oracleMode = flag("--oracle", "thread") as "main" | "thread";
 if (oracleMode !== "main" && oracleMode !== "thread") throw new Error(`--oracle main|thread olmalı: ${oracleMode}`);
 const timeoutMs = Number(flag("--timeout-min", "20")) * 60_000;
 const host = flag("--host", "127.0.0.1")!;
