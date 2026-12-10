@@ -58,7 +58,10 @@ const host = flag("--host", "127.0.0.1")!;
 const port = Number(flag("--port", "0"));
 const chromiumPath = flag("--chromium") ?? process.env.CHROMIUM_PATH;
 
-const dags = readdirSync(workloadDir).filter((f) => f.endsWith(".json")).sort().map((f) => ({ file: f, dag: JSON.parse(readFileSync(join(workloadDir, f), "utf8")) }));
+// Yalnızca DAG dosyaları (tasks dizisi olanlar); kaynak.json gibi üst bilgi dosyaları atlanır.
+const dags = readdirSync(workloadDir).filter((f) => f.endsWith(".json")).sort()
+  .map((f) => ({ file: f, dag: JSON.parse(readFileSync(join(workloadDir, f), "utf8")) }))
+  .filter((d) => Array.isArray(d.dag?.tasks));
 if (!dags.length) throw new Error(`iş yükü bulunamadı: ${workloadDir}`);
 
 function parseFault(spec: string): { model: "none" | "random" | "collude"; f: number; s: number } {
