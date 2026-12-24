@@ -9,7 +9,8 @@
 | `tabanlar/` | FIFO: sabit 2'li, uyarlanabilir, BOINC adaptive, accept_first |
 | `rq1_fark.png` | Uyarlanabilirin sabit 2'liye göre maliyet farkı ve %30 hipotezi |
 | `rq2_q.png` | Sınama oranı q'nun hataya ve maliyete etkisi (colluding) |
-| `istatistik.md`, `.csv` | Eşleştirilmiş Wilcoxon + Holm, 190 karşılaştırma, 7 aile |
+| `istatistik.md`, `.csv` | Eşleştirilmiş Wilcoxon + Holm: planlı 190 karşılaştırma (7 aile), keşifsel 75 (3 aile) |
+| `tek_kopya.md` | Tek kopyayla kabul oranı ve güven eşiğini geçen worker'lar |
 | `mac/rq3.*` | Gerçek tarayıcı ile simülatör karşılaştırması; tarayıcıda strateji farkları |
 | `mac/hiz_eszamanlilik.md` | Görev hızının aynı anda çalışan kopya sayısına bağlılığı |
 
@@ -28,9 +29,12 @@
 6. **RQ3, simülatör geçerliliği: ≤ %15 ölçütü ortalamada tutmadı.** Hafta 12 kalibrasyonu değiştirilmeden, ayrı 60
    koşuda sapma ortalama %16,0, en çok %30,1; 12 konfigürasyonun 7'si ≤ %15. Simülatör hepsinde süreyi fazla tahmin
    ediyor, strateji sıralamasını ise doğru veriyor. Maliyet sapması ≤ %2,4.
-7. **Sapmanın ölçülen nedeni.** En çok 3 kopya çalışırken sha_chain 1,5, matmul 2,4 kat hızlı koşuyor; simülatör hızı
+7. **Sapmanın olası nedeni.** Aynı worker, en çok 3 kopya çalışırken sha_chain'i 1,5, matmul'u 1,6 kat hızlı koşuyor; simülatör hızı
    yükten bağımsız sayıyor. Kalibrasyon hızları iki hafta arasında %2'den az değişti.
-8. **Hafta 12'nin "tarayıcıda uyarlanabilir yavaş" bulgusu geçersiz.** Kâhin ayrı iş parçacığındayken uyarlanabilir
+8. **Colluder'lar q = 0'da bile güven eşiğini geçmiyor;** yanlış kabullerin hepsi iki kopyalı görevlerden geliyor. Colluding
+   dürüst worker'ların itibarını düşürüyor: FIFO'da güvenilen dürüst worker %77'den %32'ye (f = %30) iniyor.
+9. **Duyarlılık (s = 0,5; f = %40).** Ana sonuçlar büyük ölçüde korunuyor; ayrıntı `istatistik.md`, keşifsel aileler.
+10. **Hafta 12'nin "tarayıcıda uyarlanabilir yavaş" bulgusu geçersiz.** Kâhin ayrı iş parçacığındayken uyarlanabilir
    strateji Mac'te hatasızda %8,5, f = %20'de %12,4 hızlı; maliyeti %18,0 ve %12,6 düşük.
 
 **Uyarılar.** 12. haftanın %13,0 sapması kalibrasyonla aynı veriden ve eski kâhinle hesaplanmıştı; geçerli değer
@@ -47,6 +51,7 @@ python -m vcsim.figures $S/h12-ana --out $O/ana
 python -m vcsim.figures $S/h12-ana $S/h12-tabanlar --schedulers fifo \
   --verifiers fixed2,adaptive,boinc_adaptive,accept_first --out $O/tabanlar
 python -m vcsim.stats $S --out $O
+python ../experiments/single_copy_report.py --out $O
 python ../experiments/rq3_report.py --real ../experiments/results/hafta13/mac --sim $S/h12-mac-sim --out $O/mac
 # Ham veri gerekir (experiments/data, depo dışında):
 python ../experiments/concurrency_report.py ../experiments/data/browser/h13-mac --out $O/mac

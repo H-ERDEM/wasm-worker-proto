@@ -41,3 +41,4 @@ simülatör aynı dosyaları `workload.dag_files` ile okuyarak aynı iş yükün
 - `rq3_report.py`: gerçek tarayıcı ile simülatörün sapması ve tarayıcıda strateji farkları (Hafta 13).
 - `concurrency_report.py`: görev hızının aynı anda çalışan kopya sayısına bağlılığı (Hafta 13, ham veri gerekir).
 - İstatistik testleri `sim/vcsim/stats.py`; sonuçlar ve komutlar `docs/figures/hafta13/README.md`.
+- `single_copy_report.py`: tek kopyayla kabul oranı ve güven eşiğini geçen colluder'lar (Hafta 13, keşifsel).

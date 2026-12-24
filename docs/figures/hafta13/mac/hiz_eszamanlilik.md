@@ -12,3 +12,8 @@
 | sha_chain | 3–7 | 190 | 5755 | 1,18× |
 | sha_chain | 7–8,5 | 362 | 5028 | 1,03× |
 | sha_chain | > 8,5 | 7736 | 4896 | 1,00× |
+
+Aynı worker ve aynı koşu içinde az yük (≤ 3) / tam yük (> 8,5) hız oranının medyanı:
+
+- matmul: 1,60× (79 worker-koşu)
+- sha_chain: 1,50× (88 worker-koşu)

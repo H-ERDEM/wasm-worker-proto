@@ -7,8 +7,8 @@ kararlarını görür (ortak rastgele sayılar). Her satır bir konfigürasyonda
 
   - Test: iki yönlü Wilcoxon işaretli sıra (scipy). Sıfır farklar atılır; bütün farklar sıfırsa test
     tanımsızdır, p boş bırakılır ve satır düzeltme ailesine girmez.
-  - Holm düzeltmesi aile içinde yapılır. Aileler verilere bakılmadan, araştırma sorusuna ve metriğe göre
-    ayrıldı (FAMILIES).
+  - Holm düzeltmesi aile içinde yapılır. İlk 7 aile verilere bakılmadan, araştırma sorusuna ve metriğe göre
+    ayrıldı; "keşifsel" işaretli 3 aile sonuçlar görüldükten sonra eklendi (FAMILIES).
   - Etki büyüklüğü: ortalamaların göreli farkı, tohumlar üzerinden eşleştirilmiş bootstrap %95 aralığıyla;
     eşleştirilmiş sıra-çift serili korelasyon r (+1: her tohumda A > B, −1: her tohumda A < B).
 """
@@ -33,6 +33,9 @@ FAMILIES = {
     "rq2_q_maliyet": "RQ2 ablasyonu: q > 0 ile q = 0, maliyet",
     "rq3_zamanlama": "RQ3: zamanlayıcılar arası, makespan",
     "boinc_maliyet": "Uyarlanabilir ile BOINC adaptive, maliyet (FIFO)",
+    "kesif_zamanlama_hata": "Keşifsel: zamanlayıcılar arası, hatalı sonuç oranı (colluding)",
+    "kesif_duyarlilik_maliyet": "Keşifsel: duyarlılık matrisi (s = 0,5; f = %40), maliyet",
+    "kesif_duyarlilik_hata": "Keşifsel: duyarlılık matrisi (s = 0,5; f = %40), hatalı sonuç oranı",
 }
 
 
@@ -86,7 +89,8 @@ def compare(df: pd.DataFrame, factor: str, a, b, metric: str, family: str) -> li
     return rows
 
 
-def all_comparisons(main: pd.DataFrame, baselines: pd.DataFrame, ablation: pd.DataFrame) -> pd.DataFrame:
+def all_comparisons(main: pd.DataFrame, baselines: pd.DataFrame, ablation: pd.DataFrame,
+                    sensitivity: pd.DataFrame | None = None) -> pd.DataFrame:
     """Hafta 13 karşılaştırmalarının tamamı; `ablation` q sütunu taşır (q = 0,10 ana matristen)."""
     rows: list[dict] = []
     for other in ("fixed2", "fixed3"):
@@ -95,6 +99,7 @@ def all_comparisons(main: pd.DataFrame, baselines: pd.DataFrame, ablation: pd.Da
         rows += compare(main[main["fault_model"] == "collude"], "verifier", "adaptive", other, "task_error_rate", "rq2_hata")
     for a, b in (("fastest", "fifo"), ("reputation", "fifo"), ("reputation", "fastest")):
         rows += compare(main, "scheduler", a, b, "makespan_ms", "rq3_zamanlama")
+        rows += compare(main[main["fault_model"] == "collude"], "scheduler", a, b, "task_error_rate", "kesif_zamanlama_hata")
     fifo = pd.concat([main[(main["scheduler"] == "fifo") & (main["verifier"] == "adaptive")],
                       baselines[baselines["verifier"] == "boinc_adaptive"]])
     rows += compare(fifo, "verifier", "adaptive", "boinc_adaptive", "cost_per_job", "boinc_maliyet")
@@ -102,6 +107,9 @@ def all_comparisons(main: pd.DataFrame, baselines: pd.DataFrame, ablation: pd.Da
     for q in sorted(set(ablation["q"]) - {0}):
         rows += compare(abl, "verifier", f"q={q:g}", "q=0", "task_error_rate", "rq2_q_hata")
         rows += compare(abl, "verifier", f"q={q:g}", "q=0", "cost_per_job", "rq2_q_maliyet")
+    if sensitivity is not None:
+        rows += compare(sensitivity, "verifier", "adaptive", "fixed2", "cost_per_job", "kesif_duyarlilik_maliyet")
+        rows += compare(sensitivity, "verifier", "adaptive", "fixed2", "task_error_rate", "kesif_duyarlilik_hata")
     out = pd.DataFrame(rows)
     out["p_holm"] = out.groupby("family")["p"].transform(lambda s: holm(s.to_numpy()))
     out["significant"] = out["p_holm"] < 0.05
@@ -134,14 +142,14 @@ def write_stats(t: pd.DataFrame, out_dir: Path) -> Path:
             continue
         lines += ["", f"## {title}", "", f"Ailede {int(g['p'].notna().sum())} test; düzeltmeden sonra "
                   f"{int(g['significant'].sum())} tanesi anlamlı (p < 0,05).", "",
-                  "| A | B | Zamanlama / doğrulama | Hata modeli | f | A ort. | B ort. | Fark | r | p (Holm) |",
-                  "|---|---|---|---|---|---|---|---|---|---|"]
+                  "| A | B | Zamanlama / doğrulama | Hata modeli | f | s | A ort. | B ort. | Fark | r | p (Holm) |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|"]
         for _, r in g.iterrows():
             ctx = r["scheduler"] if r["factor"] == "verifier" else r["verifier"]
             k, dec = (1000, 2) if r["metric"] == "makespan_ms" else (1, 4)
             diff = "—" if math.isnan(r["rel_diff"]) else f"{r['rel_diff']:+.1%} [{r['rel_lo']:+.1%}, {r['rel_hi']:+.1%}]"
             rr = "—" if math.isnan(r["r"]) else f"{r['r']:+.2f}"
-            lines.append(tr(f"| {r['a']} | {r['b']} | {ctx} | {r['fault_model']} | {r['f']:.0%} | {r['mean_a'] / k:.{dec}f} | "
+            lines.append(tr(f"| {r['a']} | {r['b']} | {ctx} | {r['fault_model']} | {r['f']:.0%} | {r['s']:g} | {r['mean_a'] / k:.{dec}f} | "
                             f"{r['mean_b'] / k:.{dec}f} | {diff} | {rr} | ") + f"{fmt_p(r['p_holm'])} |")
     path = out_dir / "istatistik.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -235,7 +243,7 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
     main_df, baselines, ablation = load_week12(a.root)
-    t = all_comparisons(main_df, baselines, ablation)
+    t = all_comparisons(main_df, baselines, ablation, pd.read_parquet(a.root / "h12-duyarlilik" / "summaries.parquet"))
     print("→", write_stats(t, a.out))
     print("→", plot_rq1(t, a.out))
     print("→", plot_q(ablation, a.out))
