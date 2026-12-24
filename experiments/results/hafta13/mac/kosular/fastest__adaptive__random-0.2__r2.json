@@ -1,0 +1,113 @@
+{
+  "status": "done",
+  "scheduler": "fastest",
+  "verifier": "adaptive",
+  "fault": "random:0.2",
+  "rep": 2,
+  "faultModel": "random",
+  "f": 0.2,
+  "s": 1,
+  "workers": 6,
+  "external": 3,
+  "faultyIdx": [
+    3,
+    4
+  ],
+  "cpu": "high",
+  "impl": "wasm",
+  "oracleMode": "thread",
+  "workload": "experiments/workloads/tarayici-5x50",
+  "dags": [
+    "dag0-chain.json",
+    "dag1-fork_join.json",
+    "dag2-layered.json",
+    "dag3-layered.json",
+    "dag4-fork_join.json"
+  ],
+  "machine": {
+    "cpus": 10,
+    "cpuModel": "Apple M4",
+    "memGb": 16,
+    "node": "v24.14.0"
+  },
+  "startedAt": "2026-12-24T07:18:02.869Z",
+  "browser": "Chromium 156.0.8078.4",
+  "workerIds": [
+    {
+      "id": "w_ef0b4250",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_6cc506dc",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_a44b2c22",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_61f23d8c",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_3ce9c79e",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_f24834c1",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_f420058d",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_5831ab6c",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:161.0) Gecko/20100101 Firefox/161.0",
+      "deviceClass": "desktop"
+    },
+    {
+      "id": "w_0cb29282",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15",
+      "deviceClass": "desktop"
+    }
+  ],
+  "connectedMs": 1030,
+  "jobIds": [
+    "job_a42a92cf",
+    "job_c505146b",
+    "job_8a791af7",
+    "job_08b08c96",
+    "job_e58f2f41"
+  ],
+  "wallMs": 7332,
+  "eventLoop": {
+    "meanMs": 11.077594763636364,
+    "p99Ms": 14.581759,
+    "maxMs": 29.868031
+  },
+  "coordStats": {
+    "tasksInvalidated": 0,
+    "lateDetectedWrong": 0,
+    "spotchecks": 68,
+    "spotFails": 16,
+    "oracleMainMs": 0,
+    "oracleThreadMs": 6398.339956999931,
+    "oracleMaxMs": 256.4237079999875
+  },
+  "jobStatus": [
+    "COMPLETED",
+    "COMPLETED",
+    "COMPLETED",
+    "COMPLETED",
+    "COMPLETED"
+  ],
+  "finishedAt": "2026-12-24T07:18:11.232Z"
+}

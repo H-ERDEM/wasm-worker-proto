@@ -109,7 +109,7 @@ export async function runAgent(task: string, o: AgentOptions): Promise<AgentRepo
   } catch (e) {
     if (e instanceof PlanError || e instanceof ClaudeRefusal) {
       step("ret", `planlanamadı: ${e.message}`);
-      return report("refused", { reason: e.message, claudeUsage: usage });
+      return report("refused", { reason: e.message, claudeUsage: e instanceof ClaudeRefusal ? e.usage : usage });
     }
     throw e;
   }
@@ -157,7 +157,7 @@ export async function runAgent(task: string, o: AgentOptions): Promise<AgentRepo
   try {
     entry = o.budget.reserve(task, quote.capAtomic, plan.maxUsdc);
   } catch (e) {
-    if (e instanceof BudgetError) return (step("ret", e.message), report("refused", { reason: e.message, plan: planOut, quote: quoteOut }));
+    if (e instanceof BudgetError) return (step("ret", e.message), report("refused", { reason: e.message, plan: planOut, quote: quoteOut, claudeUsage: usage }));
     throw e;
   }
   try {
