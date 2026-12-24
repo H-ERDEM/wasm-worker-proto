@@ -1,4 +1,4 @@
-# Deneyler (Hafta 11–12)
+# Deneyler (Hafta 11–13)
 
 Kapsam v2 §6'daki deney matrisinin betikleri. Ham veri `experiments/data/` altında (git dışı);
 koşu başına özet tabloları ve iş yükü depoda.
@@ -38,3 +38,7 @@ simülatör aynı dosyaları `workload.dag_files` ile okuyarak aynı iş yükün
 ## Diğer
 
 - `volunteers.ts`: çalışan bir koordinatöre N headless gönüllü bağlar (ajan demosu).
+- `rq3_report.py`: gerçek tarayıcı ile simülatörün sapması ve tarayıcıda strateji farkları (Hafta 13).
+- `concurrency_report.py`: görev hızının aynı anda çalışan kopya sayısına bağlılığı (Hafta 13, ham veri gerekir).
+- İstatistik testleri `sim/vcsim/stats.py`; sonuçlar ve komutlar `docs/figures/hafta13/README.md`.
+- `single_copy_report.py`: tek kopyayla kabul oranı ve güven eşiğini geçen colluder'lar (Hafta 13, keşifsel).

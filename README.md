@@ -34,9 +34,10 @@ Gönüllüler bir web sayfasını açıp onay vererek bilgisayarlarının ya da 
 | Zamanlama ve doğrulama stratejileri, itibar, sınama işi, geriye dönük iptal | ✅ Tamamlandı |
 | x402 ile iş satın alma, worker ödemeleri ve iade (Solana Devnet) | ✅ Tamamlandı |
 | MCP sunucusu (Claude masaüstü ve MCP Inspector ile denendi) | ✅ Tamamlandı |
-| SimPy simülatörü ve ilk karşılaştırma grafikleri | ✅ Tamamlandı |
-| Doğal dilden DAG üreten yapay zekâ ajanı | 🚧 Geliştiriliyor |
-| Gerçek tarayıcı deney matrisi, analiz ve final raporu | 🚧 Planlandı |
+| SimPy simülatörü ve strateji karşılaştırması (4020 koşu) | ✅ Tamamlandı |
+| Doğal dilden DAG üreten yapay zekâ ajanı | ✅ Tamamlandı |
+| Gerçek tarayıcı deney matrisi, istatistik ve [sonuç grafikleri](docs/figures/hafta13/README.md) | ✅ Tamamlandı |
+| Final raporu, sunum ve canlı demo | 🚧 Hazırlanıyor |
 
 Ayrıntılı ilerleme ve karar kaydı: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
@@ -292,7 +293,7 @@ HOST=0.0.0.0 PAYMENTS=1 npm run coordinator     # sonra tarayıcıda /panel
 cd sim && python -m vcsim.replay              # docs/demo/replay-data.js'i yeniden üretir (tohum 3)
 ```
 
-Sayfa tek bir koşuyu gösterir; stratejilerin istatistiksel karşılaştırması 30 tohumluk deneylerle yapılır (`docs/figures/hafta8/`).
+Sayfa tek bir koşuyu gösterir; stratejilerin istatistiksel karşılaştırması 30 tohumluk deneylerle yapılır (`docs/figures/hafta13/`).
 
 ## Yapay zekâ ajanı (Hafta 11)
 
@@ -379,7 +380,7 @@ npm test               # hepsi (build dahil)
 | `shared/` | 6 | Şemalar, örnekler, parametreler, mesaj sözleşmesi |
 | `coordinator/` | 108 | DAG, kopan/sessizleşen worker, zaman aşımı; stratejiler ve ortak senaryolar; itibar, sınama, geriye dönük iptal; x402 ödeme ve tekrar; worker ödemeleri, çift ödeme, başarısız transfer; MCP araçları ve uçtan uca senaryo |
 | `test/volunteer-e2e.mjs` | 14 | Gerçek tarayıcılar: onay, DAG, kopma ve yeniden bağlanma, CPU sınırı, deney modu (fixed2, colluding, adaptive sınama, on-off saldırgan), ödeme adresi |
-| `sim/` | 159 | Belirlenimcilik, stratejiler, itibar vektörleri, colluding, CRN, sütun uyumu, ortak analiz, görsel simülasyon verisi |
+| `sim/` | 164 | Belirlenimcilik, stratejiler, itibar vektörleri, colluding, CRN, sütun uyumu, ortak analiz, görsel simülasyon verisi |
 | `payments/x402-proto` | 4 | 402 yanıtı, geçersiz ödeme, istemci politikası |
 
 CI (`.github/workflows/ci.yml`) her push ve PR'da iki iş çalıştırır: hızlı testler, ve WASM derlemesiyle Rust + tarayıcı testleri. Chromium yolu `CHROMIUM_PATH` ile verilebilir (`npx playwright install chromium`).
@@ -444,6 +445,6 @@ wasm-worker-proto/
 | **Proje** | x402 ile stablecoin mikro ödemeli, tarayıcı tabanlı gönüllü hesaplama platformu |
 | **Geliştiren** | Hayrunnisa Büşra Erdem |
 | **Tür** | Dönem projesi (2026, güz dönemi) |
-| **Durum** | 🚧 Devam ediyor: yapay zekâ ajanı, gerçek tarayıcı deneyleri ve final raporu sırada |
+| **Durum** | 🚧 Devam ediyor: deneyler ve analiz tamamlandı; final raporu ve sunum sırada |
 
 Geri bildirim ve öneriler için bir [issue](https://github.com/H-ERDEM/wasm-worker-proto/issues) açabilirsiniz.

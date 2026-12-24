@@ -6,7 +6,7 @@ import math
 
 import pytest
 
-from vcsim.figures import _spread_labels, aggregate, bootstrap_ci, plot_metric, wilson, write_table
+from vcsim.figures import _panel_data, _spread_labels, aggregate, bootstrap_ci, plot_metric, wilson, write_table
 from vcsim.sweep import parse_fault, parse_seeds, run_sweep
 
 
@@ -39,6 +39,7 @@ def test_bootstrap_ci_contains_mean_and_is_deterministic():
 def test_spread_labels_keeps_order_and_gap():
     ys = _spread_labels([5.0, 5.1, 1.0], min_gap=1.0)
     assert ys[2] == 1.0 and ys[1] - ys[0] >= 1.0 - 1e-12
+    assert (ys[0] + ys[1]) / 2 == pytest.approx(5.05)  # küme ortalaması korunur
 
 
 def test_sweep_aggregate_and_outputs(tmp_path):
@@ -53,3 +54,14 @@ def test_sweep_aggregate_and_outputs(tmp_path):
         assert plot_metric(agg, name, tmp_path).stat().st_size > 10_000
     table = write_table(agg, tmp_path).read_text(encoding="utf-8")
     assert "Sabit 2'li" in table and "Uyarlanabilir" in table and (tmp_path / "ozet.csv").exists()
+
+
+def test_multi_scheduler_panels_do_not_mix(tmp_path):
+    df = run_sweep(["fifo", "reputation"], ["fixed2"], ["none", "collude:0.3"], [1, 2], workers=1,
+                   overrides={"workload": {"n_dags": 3, "tasks_per_dag": 20}, "workers": {"initial": 10}})
+    agg = aggregate(df)
+    for sched in ("fifo", "reputation"):
+        d = _panel_data(agg, "fixed2", "collude", "makespan_s", sched)
+        assert d["f"].tolist() == [0.0, 0.3]  # zamanlayıcı başına f düzeyi başına tek nokta
+    assert plot_metric(agg, "makespan", tmp_path).stat().st_size > 10_000
+    assert "İtibar ağırlıklı" in write_table(agg, tmp_path).read_text(encoding="utf-8")

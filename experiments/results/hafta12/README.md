@@ -81,7 +81,7 @@ Beş gerçek bilimsel iş akışı (Montage, Epigenomics, 1000Genome, Cycles, SR
 
 | Küme | Gönüllü | Görev / gönüllü | Koşu | Uyarlanabilirin maliyeti, sabit 2'liye göre |
 |---|---|---|---|---|
-| `sim/wfc-sim` (FIFO ve itibar ağırlıklı, 3 hata düzeyi) | 50 | 4,8 | 360 | +%8,7 (hatasız, FIFO) |
+| `sim/wfc-sim` (FIFO ve itibar ağırlıklı, 3 hata düzeyi) | 50 | 4,8 | 360 | +%10,3 (hatasız, FIFO; 24 Aralık düzeltmesi: önceki +%8,7 değeri 5 tohumluk ön denemedendi) |
 | `sim/wfc-sim-w6` | 6 | 40 | 60 | −%23,8 |
 | `wfc-bulut-6` (bulut, 6 headless Chromium, kâhin ayrı iş parçacığında) | 6 | 40 | 6 | −%24,7 |
 

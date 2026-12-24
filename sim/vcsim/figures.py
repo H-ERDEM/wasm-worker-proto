@@ -2,6 +2,8 @@
 
     python -m vcsim.figures experiments/data/sim/hafta8-ilk --out docs/figures/hafta8
 
+Birden çok zamanlayıcı varsa her zamanlayıcı ayrı satırdır (zamanlayıcılar aynı çizgide birleştirilmez).
+
 İstatistikler:
   - Ortalama ve %95 güven aralığı: tohumlar üzerinden yüzdelik bootstrap (B = 10 000, sabit tohum).
   - Hatalı sonuç oranı: tüm tohumların görevleri birleştirilerek Wilson aralığı.
@@ -28,6 +30,7 @@ STYLE = {
     "accept_first": ("accept_first", "#e87ba4", "v"),
 }
 SURFACE, INK, INK_2, GRID = "#fcfcfb", "#1f1f1e", "#5f5e58", "#e6e5df"
+SCHEDULER_TITLE = {"fifo": "FIFO", "fastest": "En hızlı öncelikli", "reputation": "İtibar ağırlıklı"}
 MODEL_TITLE = {"random": "Rastgele hata modeli", "collude": "Colluding hata modeli"}
 
 
@@ -89,18 +92,26 @@ METRICS = {
 }
 
 
-def _panel_data(agg: pd.DataFrame, verifier: str, model: str, col: str) -> pd.DataFrame:
-    g = agg[(agg["verifier"] == verifier) & agg["fault_model"].isin(["none", model])].sort_values("f")
+def _panel_data(agg: pd.DataFrame, verifier: str, model: str, col: str, scheduler: str) -> pd.DataFrame:
+    g = agg[(agg["scheduler"] == scheduler) & (agg["verifier"] == verifier)
+            & agg["fault_model"].isin(["none", model])].sort_values("f")
     return g[["f", col, f"{col}_lo", f"{col}_hi"]]
 
 
 def _spread_labels(ys: list[float], min_gap: float) -> list[float]:
-    """Doğrudan etiketlerin üst üste binmemesi için dikey konumları en az min_gap aralıkla dağıtır."""
+    """Etiketleri en az min_gap aralıkla dağıtır; çakışan küme kendi ortalamasının çevresinde açılır."""
     order = sorted(range(len(ys)), key=lambda i: ys[i])
+    clusters: list[list[int]] = []
+    pos = lambda c: [sum(ys[i] for i in c) / len(c) + (k - (len(c) - 1) / 2) * min_gap for k in range(len(c))]  # noqa: E731
+    for i in order:
+        clusters.append([i])
+        while len(clusters) > 1 and pos(clusters[-1])[0] - pos(clusters[-2])[-1] < min_gap:
+            last = clusters.pop()
+            clusters[-1] += last
     out = list(ys)
-    for a, b in zip(order, order[1:]):
-        if out[b] - out[a] < min_gap:
-            out[b] = out[a] + min_gap
+    for c in clusters:
+        for i, y in zip(c, pos(c)):
+            out[i] = y
     return out
 
 
@@ -119,51 +130,56 @@ def plot_metric(agg: pd.DataFrame, name: str, out_dir: Path) -> Path:
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.edgecolor": GRID,
                          "axes.labelcolor": INK_2, "xtick.color": INK_2, "ytick.color": INK_2,
                          "text.color": INK})
-    fig, axes = plt.subplots(1, len(models), figsize=(4.6 * len(models) + 1.6, 4.0), sharey=True,
-                             facecolor=SURFACE, squeeze=False)
-    axes = axes[0]
+    schedulers = [x for x in SCHEDULER_TITLE if x in set(agg["scheduler"])]
+    rows = len(schedulers)
+    height = 4.0 if rows == 1 else 2.75 * rows + 0.6
+    fig, grid = plt.subplots(rows, len(models), figsize=(4.6 * len(models) + 1.6, height), sharey=True,
+                             sharex=True, facecolor=SURFACE, squeeze=False)
     ymax = 0.0
-    for ax, model in zip(axes, models):
-        ax.set_facecolor(SURFACE)
-        for v in verifiers:
-            label, color, marker = STYLE[v]
-            d = _panel_data(agg, v, model, col)
-            x = d["f"].to_numpy() * 100
-            y = d[col].to_numpy() * scale
-            lo = d[f"{col}_lo"].to_numpy() * scale
-            hi = d[f"{col}_hi"].to_numpy() * scale
-            ax.fill_between(x, lo, hi, color=color, alpha=0.14, linewidth=0)
-            ax.plot(x, y, color=color, linewidth=2, marker=marker, markersize=6,
-                    markeredgecolor=SURFACE, markeredgewidth=1.5, label=label, zorder=3)
-            ymax = max(ymax, float(np.nanmax(hi)) if len(hi) else 0.0)
-        ax.set_title(MODEL_TITLE[model], fontsize=10.5, color=INK, loc="left")
-        ax.set_xlabel("Hatalı worker oranı f (%)")
-        ax.set_xticks([0, 10, 20, 30])
-        ax.set_xlim(-2, 37)
-        ax.grid(axis="y", color=GRID, linewidth=0.8)
-        ax.tick_params(length=0)
-        for side in ("top", "right", "left"):
-            ax.spines[side].set_visible(False)
-    axes[0].set_ylabel(ylabel)
-    top = ymax * 1.08 if ymax > 0 else 1.0
-    axes[0].set_ylim(0, top)
-    if col == "error_rate":
-        axes[0].yaxis.set_major_formatter(PercentFormatter(decimals=0))
+    for ri, (axes, sched) in enumerate(zip(grid, schedulers)):
+        for ax, model in zip(axes, models):
+            ax.set_facecolor(SURFACE)
+            for v in verifiers:
+                label, color, marker = STYLE[v]
+                d = _panel_data(agg, v, model, col, sched)
+                x = d["f"].to_numpy() * 100
+                y = d[col].to_numpy() * scale
+                lo = d[f"{col}_lo"].to_numpy() * scale
+                hi = d[f"{col}_hi"].to_numpy() * scale
+                ax.fill_between(x, lo, hi, color=color, alpha=0.14, linewidth=0)
+                ax.plot(x, y, color=color, linewidth=2, marker=marker, markersize=6,
+                        markeredgecolor=SURFACE, markeredgewidth=1.5, label=label, zorder=3)
+                ymax = max(ymax, float(np.nanmax(hi)) if len(hi) else 0.0)
+            title = MODEL_TITLE[model] if rows == 1 else f"{SCHEDULER_TITLE[sched]} · {MODEL_TITLE[model].lower()}"
+            ax.set_title(title, fontsize=10.5, color=INK, loc="left")
+            if ri == rows - 1:
+                ax.set_xlabel("Hatalı worker oranı f (%)")
+            ax.set_xticks([0, 10, 20, 30])
+            ax.set_xlim(-2, 37 if rows == 1 else 32)
+            ax.grid(axis="y", color=GRID, linewidth=0.8)
+            ax.tick_params(length=0)
+            for side in ("top", "right", "left"):
+                ax.spines[side].set_visible(False)
+    if rows == 1:
+        grid[0][0].set_ylabel(ylabel)
     else:
-        axes[0].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
+        fig.supylabel(ylabel, fontsize=10, color=INK_2)
+    top = ymax * 1.08 if ymax > 0 else 1.0
+    grid[0][0].set_ylim(0, top)
+    if col == "error_rate":
+        grid[0][0].yaxis.set_major_formatter(PercentFormatter(decimals=0))
+    else:
+        grid[0][0].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
 
-    # Doğrudan etiketler: son panelin sağ ucunda, çakışmayacak şekilde.
-    last = axes[-1]
-    ends = []
-    for v in verifiers:
-        d = _panel_data(agg, v, models[-1], col)
-        ends.append(float(d[col].to_numpy()[-1]) * scale)
-    ys = _spread_labels(ends, min_gap=top * 0.06)
-    for v, y in zip(verifiers, ys):
-        last.annotate(STYLE[v][0], xy=(31, y), fontsize=9, color=INK, va="center")
-    fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=len(verifiers), frameon=False,
-               bbox_to_anchor=(0.5, 1.02), fontsize=9)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    # Doğrudan etiketler yalnızca tek satırlı grafikte: çok satırlıda uçlar üst üste biniyor, kimliği
+    # açıklama ve işaretçi biçimi taşıyor. Etiket grubu uçların ortasına hizalanır, paneli taşmaz.
+    if rows == 1:
+        ends = [float(_panel_data(agg, v, models[-1], col, schedulers[0])[col].to_numpy()[-1]) * scale for v in verifiers]
+        for v, y in zip(verifiers, _spread_labels(ends, min_gap=top * 0.06)):
+            grid[0][-1].annotate(STYLE[v][0], xy=(31, y), fontsize=9, color=INK, va="center")
+    fig.legend(*grid[0][0].get_legend_handles_labels(), loc="upper center", ncol=len(verifiers), frameon=False,
+               bbox_to_anchor=(0.5, 1.02 if rows == 1 else 1.0), fontsize=9)
+    fig.tight_layout(rect=(0, 0, 1, 0.93 if rows == 1 else 0.965))
     path = out_dir / f"{name}.png"
     fig.savefig(path, dpi=200, facecolor=SURFACE)
     plt.close(fig)
@@ -177,12 +193,12 @@ def write_table(agg: pd.DataFrame, out_dir: Path) -> Path:
             return "—"
         return f"{fmt.format(m)} [{fmt.format(lo)}, {fmt.format(hi)}]".replace(".", ",")
 
-    lines = ["| Strateji | Hata modeli | f | Koşu | İş başına maliyet (test USDC) | Görev başına ödenen kopya | "
+    lines = ["| Zamanlama | Strateji | Hata modeli | f | Koşu | İş başına maliyet (test USDC) | Görev başına ödenen kopya | "
              "Hatalı sonuç oranı | Makespan (s) | FAILED iş | Sınama işi |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
-    for _, r in agg.sort_values(["verifier", "fault_model", "f"]).iterrows():
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for _, r in agg.sort_values(["scheduler", "verifier", "fault_model", "f"]).iterrows():
         lines.append(
-            f"| {STYLE.get(r.verifier, (r.verifier,))[0]} | {r.fault_model} | {r.f:.0%} | {r.runs} | "
+            f"| {SCHEDULER_TITLE.get(r.scheduler, r.scheduler)} | {STYLE.get(r.verifier, (r.verifier,))[0]} | {r.fault_model} | {r.f:.0%} | {r.runs} | "
             f"{ci(r.cost_per_job, r.cost_per_job_lo, r.cost_per_job_hi, '{:.4f}')} | "
             f"{ci(r.paid_per_task, r.paid_per_task_lo, r.paid_per_task_hi, '{:.3f}')} | "
             f"{ci(r.error_rate * 100, r.error_rate_lo * 100, r.error_rate_hi * 100, '{:.2f}')} % | "
@@ -196,10 +212,15 @@ def write_table(agg: pd.DataFrame, out_dir: Path) -> Path:
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description="Tarama özetlerinden grafik ve tablo")
-    ap.add_argument("sweep_dir", type=Path, help="vcsim.sweep çıktı klasörü (summaries.parquet)")
+    ap.add_argument("sweep_dir", type=Path, nargs="+", help="vcsim.sweep çıktı klasörleri (summaries.parquet)")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--schedulers", help="virgülle ayrılmış süzgeç (varsayılan hepsi)")
+    ap.add_argument("--verifiers", help="virgülle ayrılmış süzgeç (varsayılan hepsi)")
     args = ap.parse_args(argv)
-    df = pd.read_parquet(args.sweep_dir / "summaries.parquet")
+    df = pd.concat([pd.read_parquet(d / "summaries.parquet") for d in args.sweep_dir], ignore_index=True)
+    for col, wanted in (("scheduler", args.schedulers), ("verifier", args.verifiers)):
+        if wanted:
+            df = df[df[col].isin(wanted.split(","))]
     args.out.mkdir(parents=True, exist_ok=True)
     agg = aggregate(df)
     for name in METRICS:

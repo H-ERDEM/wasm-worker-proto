@@ -179,6 +179,8 @@ test("Claude yapılamaz görevi reddeder: ödeme yok; API hatasında auto kural 
     const r1 = await runAgent("şu web sitesini indir", { client, budget, pay, messages: refuse.messages });
     assert.equal(r1.status, "refused");
     assert.match(r1.reason!, /indiremez/);
+    assert.deepEqual(r1.claudeUsage, { input: 100, output: 50, turns: 1 });
+    assert.match(summarize(r1), /Claude: 1 tur, 100 girdi \+ 50 çıktı jetonu/); // rette de jeton satırı var
     await assert.rejects(claudePlan("x", { messages: scriptedClaude([[{ type: "text", text: "yapamam" }]]).messages, callTool: async () => ({ text: "" }), budgetAtomic: 1 }), ClaudeRefusal);
 
     const down: MessagesFn = async () => { throw new Error("Claude API 529: overloaded"); };

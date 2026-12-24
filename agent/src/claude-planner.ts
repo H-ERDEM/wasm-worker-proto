@@ -128,13 +128,22 @@ function asText(v: unknown): string {
   return typeof v === "string" ? v : JSON.stringify(v);
 }
 
-export class ClaudeRefusal extends Error {}
+export interface ClaudeUsage { input: number; output: number; turns: number }
+
+/** Claude plan önermedi. `usage`: ret kararına kadar harcanan jeton (raporda gösterilir). */
+export class ClaudeRefusal extends Error {
+  readonly usage?: ClaudeUsage;
+  constructor(message: string, usage?: ClaudeUsage) {
+    super(message);
+    this.usage = usage;
+  }
+}
 
 /**
  * Claude ile planlama döngüsü. Kabul edilen planı döndürür; Claude planlamayı reddederse
  * ClaudeRefusal, tur sınırı aşılırsa Error atar.
  */
-export async function claudePlan(task: string, o: ClaudePlannerOptions): Promise<Plan & { usage: { input: number; output: number; turns: number } }> {
+export async function claudePlan(task: string, o: ClaudePlannerOptions): Promise<Plan & { usage: ClaudeUsage }> {
   const model = o.model ?? DEFAULT_MODEL;
   const log = o.log ?? (() => {});
   const messages: Message[] = [{ role: "user", content: task }];
@@ -150,7 +159,7 @@ export async function claudePlan(task: string, o: ClaudePlannerOptions): Promise
     const uses = res.content.filter((b): b is Extract<Block, { type: "tool_use" }> => b.type === "tool_use");
     if (!uses.length) {
       const said = res.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join(" ").trim();
-      throw new ClaudeRefusal(said || "Claude bir plan önermedi");
+      throw new ClaudeRefusal(said || "Claude bir plan önermedi", usage);
     }
     const results: Block[] = [];
     let accepted: (Plan & { usage: typeof usage }) | null = null;
