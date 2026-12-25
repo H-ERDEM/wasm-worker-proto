@@ -12,7 +12,7 @@ WebAssembly iş akışlarının (DAG) zamanlanması · itibar tabanlı uyarlanab
 ![Rust/WASM](https://img.shields.io/badge/Rust-WebAssembly-654FF0?logo=webassembly&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.11%2B%20%C2%B7%20SimPy-3776AB?logo=python&logoColor=white)
 ![Solana Devnet](https://img.shields.io/badge/Solana-Devnet%20USDC-9945FF?logo=solana&logoColor=white)
-![Durum](https://img.shields.io/badge/durum-geli%C5%9Ftiriliyor-orange)
+![Durum](https://img.shields.io/badge/durum-tamamland%C4%B1-brightgreen)
 
 </div>
 
@@ -37,7 +37,8 @@ Gönüllüler bir web sayfasını açıp onay vererek bilgisayarlarının ya da 
 | SimPy simülatörü ve strateji karşılaştırması (4020 koşu) | ✅ Tamamlandı |
 | Doğal dilden DAG üreten yapay zekâ ajanı | ✅ Tamamlandı |
 | Gerçek tarayıcı deney matrisi, istatistik ve [sonuç grafikleri](docs/figures/hafta13/README.md) | ✅ Tamamlandı |
-| Final raporu, sunum ve canlı demo | 🚧 Hazırlanıyor |
+| Demo paneli, görsel simülasyon ve ajan demo senaryosu | ✅ Tamamlandı |
+| Final raporu ve sunum | ✅ Tamamlandı |
 
 Ayrıntılı ilerleme ve karar kaydı: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
@@ -45,6 +46,7 @@ Ayrıntılı ilerleme ve karar kaydı: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 - [Genel bakış](#genel-bakış)
 - [Özellikler](#özellikler)
+- [Sonuçlar](#sonuçlar)
 - [Mimari](#mimari)
 - [Hızlı başlangıç](#hızlı-başlangıç)
 - [Koordinatör](#koordinatör)
@@ -53,6 +55,8 @@ Ayrıntılı ilerleme ve karar kaydı: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 - [Ödemeler](#ödemeler)
 - [MCP sunucusu](#mcp-sunucusu)
 - [Demo araçları](#demo-araçları)
+- [Yapay zekâ ajanı](#yapay-zekâ-ajanı)
+- [Deneyler](#deneyler)
 - [Simülatör](#simülatör)
 - [WASM görev çekirdeği](#wasm-görev-çekirdeği)
 - [Testler](#testler)
@@ -72,6 +76,38 @@ Ayrıntılı ilerleme ve karar kaydı: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 - **Ödeme döngüsü:** x402 ile iş satın alma (üst sınır ödenir), emanet defteri, worker ödemeleri ve alıcıya iade tek Solana işleminde; çift ödeme koruması.
 - **MCP:** altı araç; ödeme x402 v2 MCP taşımasıyla; Claude masaüstü ve MCP Inspector ile denendi.
 - **Demo araçları:** canlı demo paneli ve simülasyonu tarayıcıda oynatan görsel sayfa.
+
+## Sonuçlar
+
+Bu proje yeni bir yöntem önermez; literatürde bilinen zamanlama ve doğrulama yöntemlerini aynı platformda, aynı koşullarda karşılaştırır. Her koşulda en iyi olan tek bir yöntem çıkmadı.
+
+**Doğrulama** (simülatör, FIFO, yöntem ve hata düzeyi başına 30 koşu; colluding: hatalı worker'lar anlaşıp aynı yanlış sonucu verir):
+
+| Yöntem | Dayandığı çalışma | Maliyet, hatasız (USDC/iş) | Süre, hatasız | Yanlış sonuç, colluding f = %30 |
+|---|---|---|---|---|
+| Doğrulama yok (`accept_first`) | alt sınır | 0,050 | 15,4 s | %31,6 |
+| Sabit 2'li (`fixed2`) | BOINC, Anderson 2004 | 0,100 | 19,5 s | %23,6 |
+| Sabit 3'lü + çoğunluk (`fixed3`) | Sarmenta 2001; Silaghi vd. 2009 | 0,150 | 23,6 s | %22,5 |
+| Uyarlanabilir (`adaptive`) | Sarmenta 2001; Jøsang ve Ismail 2002; Sonnek vd. 2007 | 0,085 | 16,6 s | %22,6 |
+| BOINC adaptive (yalnızca simülatör) | Anderson 2020 | 0,073 | 16,2 s | %22,1 |
+
+**Zamanlama** (simülatör, uyarlanabilir doğrulamayla):
+
+| Yöntem | Süre, hatasız | Süre, rastgele f = %30 | Yanlış sonuç, colluding f = %30 |
+|---|---|---|---|
+| FIFO | 16,6 s | 25,9 s | %22,6 |
+| En hızlı öncelikli (`fastest`) | 12,2 s | 20,1 s | %22,5 |
+| İtibar ağırlıklı (`reputation`) | 12,3 s | 14,6 s | %15,8 |
+
+- **Maliyet:** hatasız ve rastgele hatada uyarlanabilir doğrulama sabit 2'liden %10,5–17,5 ucuz. Beklenen %30'luk düşüşe ulaşılmadı. BOINC adaptive daha da ucuz: uyarlanabilir yöntem ondan %14–22 pahalı.
+- **Doğruluk:** rastgele hatada doğrulama yapan yöntemlerin hiçbiri yanlış sonuç kabul etmedi. Colluding'e karşı hiçbiri yeterli değil; itibar ağırlıklı atama yanlış sonuç oranını %19–35 azaltıyor.
+- **Süre:** en hızlı öncelikli ve itibar ağırlıklı atama FIFO'dan %19–46 hızlı. Hatalı worker oranı arttıkça itibar ağırlıklı atama öne geçiyor.
+- **Gerçek tarayıcılar** (tek Mac, 60 koşu, 300 iş): uyarlanabilir doğrulama sabit 2'liden %12,6–18,0 ucuz ve %8,5–12,4 hızlı; hiç yanlış sonuç kabul edilmedi.
+- **Simülatörün geçerliliği:** süre tahmini gerçekten ortalama %16,0 saptı (hedef en çok %15'ti); maliyet tahmini en çok %2,4 saptı.
+
+![Uyarlanabilir doğrulamanın sabit 2'liye göre maliyet farkı](docs/figures/hafta13/rq1_fark.png)
+
+Bütün grafikler, güven aralıkları ve testler (Wilcoxon + Holm): [`docs/figures/hafta13/README.md`](docs/figures/hafta13/README.md).
 
 ## Mimari
 
@@ -170,15 +206,15 @@ Varsayılan stratejiler `shared/config`'tedir; iş başına `?scheduler=` ve `?v
 
 **On-off saldırgan.** Dürüst çalışıp güvenilir olmuş bir sekme aynı adreste `fault=random&s=1` ile yeniden açılırsa aynı kimlik ve itibarla hile yapmaya başlar: sonuçları tek kopyayla kabul edilir, ilk sınama işinde yakalanır ve bitmemiş işlerdeki tek kopyalı sonuçları geriye dönük iptal edilip yeniden hesaplanır.
 
-**Denenen cihazlar.** Chrome 155–157 ve Firefox 158–160 (macOS), Chrome 155–158 (Android 10). Telefonla uçtan uca deneme (23 Kasım 2026): Android 10 / Chrome 158, aynı Wi-Fi'daki koordinatöre bağlanıp `single-task` ve 7 görevli `image-pipeline` işlerini tamamladı; yedi çıktı bağımsız hesaplamayla eşleşti. Safari/iOS denenmedi.
+**Denenen cihazlar.** Chrome 155–158, Firefox 158–160 ve Safari (macOS), Chrome 155–158 (Android 10). Telefonla uçtan uca deneme (23 Kasım 2026): Android 10 / Chrome 158, aynı Wi-Fi'daki koordinatöre bağlanıp `single-task` ve 7 görevli `image-pipeline` işlerini tamamladı; yedi çıktı bağımsız hesaplamayla eşleşti. iPhone/iOS denenmedi.
 
 ## Doğrulama ve itibar
 
-Koordinatör (`coordinator/src/strategies.ts`, `reputation.ts`) ve simülatör aynı stratejileri uygular; iki taraf `shared/test/strategy-scenarios.json` ve `shared/test/reputation-vectors.json` ortak senaryolarını geçer. Parametreler `shared/config`'tedir (Kapsam v3).
+Koordinatör (`coordinator/src/strategies.ts`, `reputation.ts`) ve simülatör aynı stratejileri uygular; iki taraf `shared/test/strategy-scenarios.json` ve `shared/test/reputation-vectors.json` ortak senaryolarını geçer. Parametreler `shared/config`'tedir.
 
 - **İtibar:** Beta modeli, R = (α+1)/(α+β+2), unutma katsayısı λ. Replikasyonla doğrulanan her kopya ve her sınama işi `rep_events` tablosuna yazılır. R eşiği (τ) ve yeterli gözlemi aşan worker güvenilir sayılır.
 - **Uyarlanabilir doğrulama (`adaptive`):** güvenilir worker'ın sonucu tek kopyayla kabul edilir; diğerleri eşleşen kopya gerektirir (en fazla `maxReplicas` = 10 kopya).
-- **Sınama işi:** her atamada q = 0,10 olasılıkla worker'a gerçek görev yerine aynı modülden, aynı boyutta, rastgele tohumlu bir görev gider; beklenen çıktıyı koordinatör Node'da aynı WASM ile (derlenmemişse saf JS ile) hesaplar (`oracle.ts`). Sınama işi gerçek görevden ayırt edilemez.
+- **Sınama işi:** her atamada q = 0,10 olasılıkla worker'a gerçek görev yerine aynı modülden, aynı boyutta, rastgele tohumlu bir görev gider; beklenen çıktıyı koordinatör Node'da aynı WASM ile (derlenmemişse saf JS ile) hesaplar (`oracle.ts`). Mesaj biçimi gerçek görevle aynıdır; worker'ın sınama işini ayırt edemediği varsayılır.
 - **Geriye dönük iptal:** sınamada yakalanan worker'ın bitmemiş işlerdeki tek kopyalı kabulleri ve onlara bağlı alt görevler yeniden kuyruğa alınır (`log` → `retroactive_cancel`). Bitmiş işlerdeki sonuçlar geri alınamaz, ayrıca sayılır (`late_detection`).
 
 ## Ödemeler
@@ -295,7 +331,7 @@ cd sim && python -m vcsim.replay              # docs/demo/replay-data.js'i yenid
 
 Sayfa tek bir koşuyu gösterir; stratejilerin istatistiksel karşılaştırması 30 tohumluk deneylerle yapılır (`docs/figures/hafta13/`).
 
-## Yapay zekâ ajanı (Hafta 11)
+## Yapay zekâ ajanı
 
 `agent/`, doğal dildeki bir görevi DAG'e çeviren, bütçesini yöneten ve MCP üzerinden x402 ile otonom ödeme yapan ajandır. Planı Claude (araç kullanımıyla; `ANTHROPIC_API_KEY` varsa) ya da kural tabanlı yedek planlayıcı üretir. Planın denetimi (koordinatörün DAG doğrulaması, modül sınırları), bütçe kararı ve ödeme koddadır; Claude'a `submit_workflow` verilmez. Demo akışı: [`docs/demo/ajan-senaryosu.md`](docs/demo/ajan-senaryosu.md).
 
@@ -306,9 +342,13 @@ npm run agent -- --budget 0.5 "64x48 bir görüntüyü 3 kez bulanıklaştır, s
 
 Seçenekler: `--budget` (toplam, `agent/.defter.json`'daki harcamalar düşülür), `--per-job`, `--planner auto|claude|kural`, `--model`, `--verifier`, `--scheduler`, `--json`. Her koşunun raporu `agent/runs/` altına yazılır.
 
-## Deneyler (Hafta 11–12)
+## Deneyler
 
-Simülasyon matrisi ve Playwright ile gerçek tarayıcı deneyleri: [`experiments/README.md`](experiments/README.md).
+| Ne | Nerede |
+|---|---|
+| Simülasyon matrisi ve Playwright ile gerçek tarayıcı deneylerinin betikleri | [`experiments/README.md`](experiments/README.md) |
+| Koşu başına sonuç tabloları | `experiments/results/hafta12/`, `experiments/results/hafta13/` |
+| Grafikler, istatistik testleri ve bunları yeniden üreten komutlar | [`docs/figures/hafta13/README.md`](docs/figures/hafta13/README.md) |
 
 ## Simülatör
 
@@ -367,7 +407,7 @@ Prototip sayfasındaki ölçüm her görevi WASM ve saf JS ile 5 kez çalıştı
 ## Testler
 
 ```bash
-npm run test:quick     # ağ ve WASM derlemesi gerektirmez: sözleşmeler, koordinatör, ödeme, simülatör
+npm run test:quick     # ağ ve WASM derlemesi gerektirmez: sözleşmeler, koordinatör, ödeme, ajan, simülatör
 npm run test:volunteer # gönüllü sayfası ↔ koordinatör, gerçek Chromium (pkg/ yoksa saf JS ile)
 npm run test:rust      # cargo test
 npm run test:vectors   # Node'da WASM ve JS çıktıları, vektörlere karşı
@@ -378,10 +418,11 @@ npm test               # hepsi (build dahil)
 | Paket | Test | Kapsam |
 |---|---|---|
 | `shared/` | 6 | Şemalar, örnekler, parametreler, mesaj sözleşmesi |
-| `coordinator/` | 108 | DAG, kopan/sessizleşen worker, zaman aşımı; stratejiler ve ortak senaryolar; itibar, sınama, geriye dönük iptal; x402 ödeme ve tekrar; worker ödemeleri, çift ödeme, başarısız transfer; MCP araçları ve uçtan uca senaryo |
+| `coordinator/` | 114 | DAG, kopan/sessizleşen worker, zaman aşımı; stratejiler ve ortak senaryolar; itibar, sınama, geriye dönük iptal; x402 ödeme ve tekrar; worker ödemeleri, çift ödeme, başarısız transfer; MCP araçları ve uçtan uca senaryo |
 | `test/volunteer-e2e.mjs` | 14 | Gerçek tarayıcılar: onay, DAG, kopma ve yeniden bağlanma, CPU sınırı, deney modu (fixed2, colluding, adaptive sınama, on-off saldırgan), ödeme adresi |
 | `sim/` | 164 | Belirlenimcilik, stratejiler, itibar vektörleri, colluding, CRN, sütun uyumu, ortak analiz, görsel simülasyon verisi |
-| `payments/x402-proto` | 4 | 402 yanıtı, geçersiz ödeme, istemci politikası |
+| `payments/x402-proto` | 6 | 402 yanıtı, geçersiz ödeme, istemci politikası, yerel facilitator |
+| `agent/` | 22 | Kural tabanlı planlayıcı, plan denetimi, bütçe defteri, ajan akışı |
 
 CI (`.github/workflows/ci.yml`) her push ve PR'da iki iş çalıştırır: hızlı testler, ve WASM derlemesiyle Rust + tarayıcı testleri. Chromium yolu `CHROMIUM_PATH` ile verilebilir (`npx playwright install chromium`).
 
@@ -413,6 +454,8 @@ wasm-worker-proto/
 │   ├── src/  coordinator.ts, strategies.ts, reputation.ts, oracle.ts, payouts.ts, solana-chain.ts,
 │   │         api/ (http, payments, demo-buyer), mcp/ (server, stdio, scenario), cli/, queue/, ws/, db/
 │   └── test/
+├── agent/                        # yapay zekâ ajanı: planlayıcılar, bütçe, CLI
+├── experiments/                  # deney betikleri, iş yükleri, sonuç tabloları
 ├── sim/                          # SimPy simülatörü (vcsim), analiz, görsel simülasyon verisi
 ├── payments/x402-proto/          # x402 Devnet prototipi ve ayarları (.env)
 ├── test/                         # tarayıcı testleri (volunteer-e2e, e2e, node-vectors)
@@ -427,9 +470,9 @@ wasm-worker-proto/
 - Görev girdileri worker'a açıktır; gizlilik ve şifreli hesaplama kapsam dışıdır.
 - Modüller tek WASM paketinde; görevler paketin özetine (`moduleHash`) bağlanır, ayrı `.wasm` modülleri yoktur.
 - Sınama işi yakalaması olasılıksaldır: iş bitmeden yakalanmayan tek kopyalı yanlış sonuç geri alınamaz (`late_detection` olarak sayılır).
-- Simülatördeki hız ve oturum dağılımları gerçek tarayıcı ölçümleriyle kalibre edilecek.
-- Safari/iOS denenmedi.
-- Sıradaki işler (yapay zekâ ajanı, Playwright deney koşucuları, deney matrisi): [`docs/ROADMAP.md`](docs/ROADMAP.md).
+- Ana simülasyon matrisindeki worker hızları varsayılan değerlerdir; ölçülen hızlarla kalibrasyon yalnızca gerçek tarayıcı koşularının simülatör karşılığında yapıldı (`sim/configs/mac-h12.json`, `tarayici-h12.json`).
+- Raporlanan gerçek tarayıcı süre ve maliyet ölçümleri tek bilgisayardandır. Android telefon 23 ve 27 Kasım denemelerinde görev tamamladı, ama ölçüm matrisinde yok; iPhone/iOS denenmedi.
+- Colluding yalnızca simülatörde ölçüldü. Önce güven kazanıp sonra hile yapan (on-off) worker simülatörde yok.
 
 ## Lisans
 
@@ -438,13 +481,13 @@ wasm-worker-proto/
 ## Proje hakkında
 
 > [!NOTE]
-> **Bu depo, devam eden bir dönem projesidir.** Çalışma aktif olarak geliştirilmektedir; arayüzler, parametreler ve sonuçlar dönem boyunca değişebilir. Bu sürüm bir araştırma prototipidir ve üretim ortamında kullanım için tasarlanmamıştır: ödemeler yalnızca Solana Devnet'te test USDC ile yapılır.
+> **Bu depo bir dönem projesidir.** Bu sürüm bir araştırma prototipidir ve üretim ortamında kullanım için tasarlanmamıştır: ödemeler yalnızca Solana Devnet'te test USDC ile yapılır.
 
 | | |
 |---|---|
 | **Proje** | x402 ile stablecoin mikro ödemeli, tarayıcı tabanlı gönüllü hesaplama platformu |
 | **Geliştiren** | Hayrunnisa Büşra Erdem |
 | **Tür** | Dönem projesi (2026, güz dönemi) |
-| **Durum** | 🚧 Devam ediyor: deneyler ve analiz tamamlandı; final raporu ve sunum sırada |
+| **Durum** | ✅ Tamamlandı: platform, deneyler, analiz, final raporu ve sunum |
 
 Geri bildirim ve öneriler için bir [issue](https://github.com/H-ERDEM/wasm-worker-proto/issues) açabilirsiniz.
